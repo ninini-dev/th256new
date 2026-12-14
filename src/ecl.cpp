@@ -32,7 +32,7 @@ void ECLLoop() {
 
         ecl_query.push_back(e);
         currentEcl++;
-    }
+    } 
 
     for (uint32_t i=0; i<ecl_query.size(); ) {
         EclEvent& e = ecl_query[i];

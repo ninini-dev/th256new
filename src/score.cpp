@@ -189,7 +189,7 @@ void scoreDraw() {
 
 	for (int i = digits - 1; i >= 0; i--) {
 
-		// Insertar coma después de cada grupo de 3
+		// Insertar coma despuï¿½s de cada grupo de 3
 		if (i != digits - 1 && (i + 1) % 3 == 0) {
 			acum += 2;
 			test[count++] = 14; // ID coma
@@ -206,7 +206,11 @@ void scoreDraw() {
 	}
 	drawText(vec2(100, 730), test, sizeof(GLuint)*count,count/2);
 }
-void uiDraw() {
+#include <string>
+void WIPDRAW() {
+
+	static char scoreFont[]="0123456789./,";
+	static char pickUpFont[]="0123456789";
 
 	glUseProgram(SHAD);
 	glBindVertexArray(VAO);
@@ -218,23 +222,17 @@ void uiDraw() {
 		800, 800
 	);
 
-	GLuint test[] = 
-	{
-		getDigit(Power,2),	0,
-		11,	10,
-		getDigit(Power,1),	20,
-		getDigit(Power,0),	30,
-		10,	40,
-		4,	50,
-		11,	60,
-		0,	70,
-		0,	80,
-	};
-	drawText(vec2(100, 770),test,sizeof(test),9);
-	scoreDraw();
-}
+	GLuint arr[30]={};
+	std::string s = std::to_string(Score::AcScore);
+	for (int i = (int)s.size() - 3; i > 0; i -= 3)
+		s.insert(i, ",");
+	for (int i=0;i<s.length();i++)
+		arr[i]= (GLuint)(strchr(scoreFont, s.at(i))-scoreFont);
 
+	drawText(vec2(100, 730), arr, sizeof(GLuint)*s.length(),s.length()/2);
+}
 void uiLoop() {
 	static int init = uiInit();
-	uiDraw();
+	//uiDraw();
+	WIPDRAW();
 }
