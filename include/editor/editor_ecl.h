@@ -63,20 +63,10 @@ void ECLGUI() {
         ImGui::Separator();
 
         // Enemy
-        if (ImGui::BeginCombo("Enemy",
-            std::to_string(cmd.enemy).c_str())) {
+        int enemy = cmd.enemy;
 
-            for (size_t i = 0; i < 10; ++i) {
-
-                char name[32];
-                sprintf_s(name, "Enemy %zu", i);
-
-                if (ImGui::Selectable(name, cmd.enemy == i))
-                    cmd.enemy = (uint16_t)i;
-            }
-
-            ImGui::EndCombo();
-        }
+        if (ImGui::InputInt("Enemy", &enemy))
+            cmd.enemy = (uint16_t)std::clamp(enemy, 0, 65535);
 
         // Amount
         int amount = cmd.amount;
@@ -111,12 +101,10 @@ void ECLGUI() {
 
             ImGui::Text("Position %d", i);
 
-            ImGui::DragFloat2(
+            ImGui::InputFloat2(
                 "XY",
                 &cmd.spawn[i].x,
-                0.005f,
-                -1.0f,
-                1.0f
+                "%.3f"
             );
 
             ImGui::SameLine();

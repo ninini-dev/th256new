@@ -44,6 +44,7 @@ Index of this file:
 */
 
 #pragma once
+#include <complex.h>
 #ifndef IMGUI_DISABLE
 
 //-----------------------------------------------------------------------------
@@ -4286,6 +4287,7 @@ namespace ImGui
     //inline void   FocusableItemUnregister(ImGuiWindow* window)                        // -> unnecessary: TempInputText() uses ImGuiInputTextFlags_MergedItem
 #endif
 
+    void InputInt(const char * str, uint16_t * v);
 } // namespace ImGui
 
 
