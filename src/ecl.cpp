@@ -18,17 +18,21 @@ void ECLLoad() {
 #include <own/random.h>
 void ECLLoop() {
     ECL* c;
-    do{
-        if (!(currentEcl < ecl_commands.size()))break;
-        c = &ecl_commands.at(currentEcl);
-        if (c->time == eclTime)break;
+    while (currentEcl < ecl_commands.size()) {
+
+        c = &ecl_commands[currentEcl];
+
+        if (c->time > eclTime)
+            break;
+
         EclEvent e;
-        e.count=0;
-        e.t=0;
-        e.cmd=c;
+        e.count = 0;
+        e.t = 0;
+        e.cmd = c;
+
         ecl_query.push_back(e);
         currentEcl++;
-    }while (true);
+    }
 
     for (uint32_t i=0; i<ecl_query.size(); ) {
         EclEvent& e = ecl_query[i];
