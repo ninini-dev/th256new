@@ -310,7 +310,7 @@ build CMakeFiles\th256.dir\src\texture.cpp.obj: CXX_COMPILER__th256_unscanned_De
 build th256.exe: CXX_EXECUTABLE_LINKER__th256_Debug CMakeFiles\th256.dir\src\bullet.cpp.obj CMakeFiles\th256.dir\src\drop.cpp.obj CMakeFiles\th256.dir\src\ecl.cpp.obj CMakeFiles\th256.dir\src\editor\enemy_editor.cpp.obj CMakeFiles\th256.dir\src\enemy.cpp.obj CMakeFiles\th256.dir\src\glad.c.obj CMakeFiles\th256.dir\src\imgui\imgui.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_demo.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_draw.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_impl_glfw.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_impl_opengl3.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_tables.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_widgets.cpp.obj CMakeFiles\th256.dir\src\input.cpp.obj CMakeFiles\th256.dir\src\laser.cpp.obj CMakeFiles\th256.dir\src\main.cpp.obj CMakeFiles\th256.dir\src\nmath.cpp.obj CMakeFiles\th256.dir\src\player.cpp.obj CMakeFiles\th256.dir\src\random.cpp.obj CMakeFiles\th256.dir\src\render.cpp.obj CMakeFiles\th256.dir\src\score.cpp.obj CMakeFiles\th256.dir\src\shader.cpp.obj CMakeFiles\th256.dir\src\shooter.cpp.obj CMakeFiles\th256.dir\src\stb.cpp.obj CMakeFiles\th256.dir\src\texture.cpp.obj
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -MDd -Zi
-  LINK_FLAGS = /machine:x64 /debug /INCREMENTAL /subsystem:console
+  LINK_FLAGS = /machine:x64 /debug /INCREMENTAL /subsystem:console /DEBUG
   LINK_LIBRARIES = glfw3.lib  opengl32.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib
   LINK_PATH = -LIBPATH:C:\Users\W10\Desktop\DEV\th256-master\lib
   OBJECT_DIR = CMakeFiles\th256.dir

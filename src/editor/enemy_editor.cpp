@@ -7,6 +7,7 @@
 #include <own/enemy.h>
 #include <iostream>
 
+int Editor::ecl_selected = -1;
 namespace Editor {
     bool showBezier = false;
     bool showDrop = false;

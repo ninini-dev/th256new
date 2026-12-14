@@ -1,5 +1,5 @@
 #include <editor/editor.h>
-#include <enemy.h>
+#include <own/ecl.h>
 void EnemyGUI(){
     if (!Editor::showEnemy)
         return;
@@ -10,11 +10,7 @@ void EnemyGUI(){
         return;
     }
     static int enemyIndex = 0;
-
-    ImGui::InputInt("Enemy ID", &enemyIndex);
-    enemyIndex = ImClamp(enemyIndex, 0, 255);
-
-    EnemyData& data = enemy_registry[enemyIndex];
+    EnemyData& data = ecl_commands[Editor::ecl_selected].enemy;
 
     ImGui::Separator();
 

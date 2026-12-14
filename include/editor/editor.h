@@ -10,4 +10,5 @@ namespace Editor {
     extern bool showDrop;
     extern bool showShooter;
     extern bool showEnemy;
+    extern int ecl_selected;
 }

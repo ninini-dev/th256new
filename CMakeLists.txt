@@ -36,7 +36,8 @@ add_executable(th256 ${SOURCES}
         include/editor/editor_enemy.h
         include/editor/editor_sh.h
         include/editor/editor_ecl.h
-        include/own/ecl.h)
+        include/own/ecl.h
+        include/editor/editor_file.h)
 
 # Directorios de headers
 target_include_directories(th256 PRIVATE
@@ -53,3 +54,8 @@ target_link_libraries(th256 PRIVATE
         glfw3
         opengl32
 )
+if(MSVC)
+    target_link_options(th256 PRIVATE
+            $<$<CONFIG:Debug>:/DEBUG>
+    )
+endif()

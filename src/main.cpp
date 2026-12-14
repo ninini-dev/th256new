@@ -11,6 +11,7 @@
 #include <own/glindex.h>
 #include <own/drop.h>
 #include <own/score.h>
+#include <own/ecl.h>
 
 using namespace std;
 using namespace glm;
@@ -26,10 +27,12 @@ bool gameLoop() {
 
 		GLFrame();
 
+		ECLLoop();
+
 		glUseProgram(SpriteRender::SHAD);
 		glBindVertexArray(SpriteRender::VAO);
 		glBindBuffer(GL_ARRAY_BUFFER, SpriteRender::VBO);
-		
+
 		bulletLoop();
 		playerLoop();
 		enemyLoop();

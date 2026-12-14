@@ -1,2 +1,59 @@
+#include <iostream>
+#include <ostream>
 #include <own/ecl.h>
-EnemyData enemy_registry[1024];
+std::vector<ECL> ecl_commands;
+uint32_t currentEcl=0;
+uint32_t eclTime=0;
+struct EclEvent {
+    ECL* cmd;
+    uint32_t t;
+    uint32_t count;
+};
+std::vector<EclEvent> ecl_query;
+void ECLLoad() {
+    eclTime=0;
+    currentEcl=0;
+    ecl_query.clear();
+}
+#include <own/random.h>
+void ECLLoop() {
+    ECL* c;
+    do{
+        if (!(currentEcl < ecl_commands.size()))break;
+        c = &ecl_commands.at(currentEcl);
+        if (c->time == eclTime)break;
+        EclEvent e;
+        e.count=0;
+        e.t=0;
+        e.cmd=c;
+        ecl_query.push_back(e);
+        currentEcl++;
+    }while (true);
+
+    for (uint32_t i=0; i<ecl_query.size(); ) {
+        EclEvent& e = ecl_query[i];
+        if (e.t>=e.cmd->delay) {
+            glm::vec2 pos;
+            if(e.cmd->spawn.size()>0) {
+                if(!e.cmd->spawnMode)
+                    pos=e.cmd->spawn[e.count%e.cmd->spawn.size()];
+                else
+                    pos=e.cmd->spawn[getRandomSize(e.cmd->spawn.size())];
+
+                new_enemy(pos.x,pos.y,e.cmd->enemy);
+            }
+            e.t=0;
+            e.count++;
+            if(e.count==e.cmd->amount) {
+                e=ecl_query.back();
+                ecl_query.pop_back();
+                continue;
+            }
+            //remove e
+        }else
+            e.t++;
+
+        i++;
+    }
+    eclTime++;
+}

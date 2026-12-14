@@ -25,5 +25,3 @@ namespace Enemy {
 } 
 void new_enemy(float px, float py, EnemyData data);
 void enemyLoop();
-
-extern EnemyData enemy_registry[1024];

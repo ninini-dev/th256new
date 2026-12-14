@@ -1,6 +1,7 @@
 #pragma once
 
 #include <editor/editor.h>
+#include <editor/editor_file.h>
 #include <own/ecl.h>
 
 #include <imgui.h>
@@ -8,8 +9,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <string>
-std::vector<ECL> ecl_commands;
-static int ecl_selected = -1;
+using namespace Editor;
 void ECLGUI() {
 
     if (!ImGui::Begin("ECL Editor")) {
@@ -24,17 +24,12 @@ void ECLGUI() {
     }
 
     ImGui::SameLine();
+    if (ImGui::Button("Save ECL"))
+        saveECL("res/ecl/stage1.ecl");
 
-    if (ImGui::Button("Delete") &&
-        ecl_selected >= 0 &&
-        ecl_selected < (int)ecl_commands.size()) {
-
-        ecl_commands.erase(ecl_commands.begin() + ecl_selected);
-        ecl_selected = -1;
-    }
-
-    ImGui::Separator();
-
+    ImGui::SameLine();
+    if (ImGui::Button("Load ECL"))
+        loadECL("res/ecl/stage1.ecl");
     // Lista de comandos
     ImGui::BeginChild("ECL_List", ImVec2(150, 0), true);
 
@@ -62,12 +57,44 @@ void ECLGUI() {
         ImGui::Text("Command %d", ecl_selected);
         ImGui::Separator();
 
-        // Enemy
+
+        EnemyData& data = ecl_commands[Editor::ecl_selected].enemy;
+
+        ImGui::InputScalar("HP", ImGuiDataType_U64, &data.hp);
+        ImGui::InputScalar("Sprite", ImGuiDataType_U64, &data.sprite);
+        ImGui::InputScalar("Drop", ImGuiDataType_U64, &data.drop);
+
+        ImGui::Separator();
+
+        if (ImGui::Button("Spawn Enemy")) {
+            new_enemy(0, 0, data);
+        }
+
+        if (ImGui::IsKeyPressed(ImGuiKey_E)) {
+            new_enemy(0, 0, data);
+        }
+        if (ImGui::IsKeyPressed(ImGuiKey_R)) {
+            ECLLoad();
+        }
+
+        ImGui::SameLine();
+
+        if (ImGui::Button("Delete") &&
+            ecl_selected >= 0 &&
+            ecl_selected < (int)ecl_commands.size()) {
+
+            ecl_commands.erase(ecl_commands.begin() + ecl_selected);
+            ecl_selected = -1;
+            }
+
+        ImGui::Separator();
+
+/*        // Enemy
         int enemy = cmd.enemy;
 
         if (ImGui::InputInt("Enemy", &enemy))
             cmd.enemy = (uint16_t)std::clamp(enemy, 0, 65535);
-
+*/
         // Amount
         int amount = cmd.amount;
 
@@ -85,6 +112,11 @@ void ECLGUI() {
 
         if (ImGui::InputInt("Shooter", &shooter))
             cmd.shooter = (uint16_t)std::clamp(shooter, 0, 65535);
+
+        int time = cmd.time;
+
+        if (ImGui::InputInt("Time", &time))
+            cmd.time = (uint16_t)std::clamp(time, 0, 65535);
 
         ImGui::Separator();
 
@@ -127,6 +159,5 @@ void ECLGUI() {
     }
 
     ImGui::EndChild();
-
     ImGui::End();
 }

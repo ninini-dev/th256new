@@ -5,11 +5,16 @@
 #include <own/enemy.h>
 
 struct ECL {
-    uint16_t enemy = 0;       // Índice de enemy_registry
+    EnemyData enemy = {};       // Índice de enemy_registry
     uint16_t amount = 1;      // Cantidad de enemigos
     uint32_t delay = 0;       // Espera antes de ejecutar
     uint16_t shooter = 0;
+    uint32_t time=0;
 
     bool spawnMode = false;
     std::vector<glm::vec2> spawn;
 };
+#include <vector>
+extern std::vector<ECL> ecl_commands;
+void ECLLoad();
+void ECLLoop();

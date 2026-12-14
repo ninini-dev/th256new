@@ -7,7 +7,7 @@ events:
       - "C:/Program Files/JetBrains/CLion 2026.3.1/plugins/cmake/bin/cmake/win/x64/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:218 (message)"
       - "CMakeLists.txt:4 (project)"
     message: |
-      The system is: Windows - 10.0.26200 - AMD64
+      The system is: Windows - 10.0.26300 - AMD64
   -
     kind: "find-v1"
     backtrace:
@@ -1259,8 +1259,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-6nx39t"
-      binary: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-6nx39t"
+      source: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-scivv7"
+      binary: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-scivv7"
     cmakeVariables:
       CMAKE_CXX_STDLIB_MODULES_JSON: ""
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
@@ -1270,11 +1270,11 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: 'C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-6nx39t'
+        Change Dir: 'C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-scivv7'
         
-        Run Build Command(s): "C:/Program Files/JetBrains/CLion 2026.3.1/bin/ninja/win/x64/ninja.exe" -v cmTC_c5f9a
-        [1/2] "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe"  /nologo -D_MBCS  /DWIN32 /D_WINDOWS  /Ob0 /Od /RTC1 -MDd -Zi /showIncludes /FoCMakeFiles\\cmTC_c5f9a.dir\\CMakeCCompilerABI.c.obj /FdCMakeFiles\\cmTC_c5f9a.dir\\ /FS -c "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\share\\cmake-4.4\\Modules\\CMakeCCompilerABI.c"
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_c5f9a.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_c5f9a.dir\\CMakeCCompilerABI.c.obj  /out:cmTC_c5f9a.exe /implib:cmTC_c5f9a.lib /pdb:cmTC_c5f9a.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        Run Build Command(s): "C:/Program Files/JetBrains/CLion 2026.3.1/bin/ninja/win/x64/ninja.exe" -v cmTC_bfbab
+        [1/2] "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe"  /nologo -D_MBCS  /DWIN32 /D_WINDOWS  /Ob0 /Od /RTC1 -MDd -Zi /showIncludes /FoCMakeFiles\\cmTC_bfbab.dir\\CMakeCCompilerABI.c.obj /FdCMakeFiles\\cmTC_bfbab.dir\\ /FS -c "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\share\\cmake-4.4\\Modules\\CMakeCCompilerABI.c"
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_bfbab.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_bfbab.dir\\CMakeCCompilerABI.c.obj  /out:cmTC_bfbab.exe /implib:cmTC_bfbab.lib /pdb:cmTC_bfbab.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
         
       exitCode: 0
   -
@@ -1287,7 +1287,7 @@ events:
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
-        link line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_c5f9a.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_c5f9a.dir\\CMakeCCompilerABI.c.obj  /out:cmTC_c5f9a.exe /implib:cmTC_c5f9a.lib /pdb:cmTC_c5f9a.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."] ==> linker [C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe]
+        link line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_bfbab.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_bfbab.dir\\CMakeCCompilerABI.c.obj  /out:cmTC_bfbab.exe /implib:cmTC_bfbab.lib /pdb:cmTC_bfbab.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."] ==> linker [C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe]
         linker tool for 'C': C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/link.exe 
         implicit libs: []
         implicit objs: []
@@ -1315,8 +1315,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-rflhfv"
-      binary: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-rflhfv"
+      source: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-nqyl0i"
+      binary: "C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-nqyl0i"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/Ob0 /Od /RTC1"
@@ -1327,11 +1327,11 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: 'C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-rflhfv'
+        Change Dir: 'C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/CMakeScratch/TryCompile-nqyl0i'
         
-        Run Build Command(s): "C:/Program Files/JetBrains/CLion 2026.3.1/bin/ninja/win/x64/ninja.exe" -v cmTC_3e701
-        [1/2] "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe"  /nologo /TP -D_MBCS  /DWIN32 /D_WINDOWS /EHsc  /Ob0 /Od /RTC1 -MDd -Zi /showIncludes /FoCMakeFiles\\cmTC_3e701.dir\\CMakeCXXCompilerABI.cpp.obj /FdCMakeFiles\\cmTC_3e701.dir\\ /FS -c "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\share\\cmake-4.4\\Modules\\CMakeCXXCompilerABI.cpp"
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_3e701.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_3e701.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_3e701.exe /implib:cmTC_3e701.lib /pdb:cmTC_3e701.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        Run Build Command(s): "C:/Program Files/JetBrains/CLion 2026.3.1/bin/ninja/win/x64/ninja.exe" -v cmTC_69ac6
+        [1/2] "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe"  /nologo /TP -D_MBCS  /DWIN32 /D_WINDOWS /EHsc  /Ob0 /Od /RTC1 -MDd -Zi /showIncludes /FoCMakeFiles\\cmTC_69ac6.dir\\CMakeCXXCompilerABI.cpp.obj /FdCMakeFiles\\cmTC_69ac6.dir\\ /FS -c "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\share\\cmake-4.4\\Modules\\CMakeCXXCompilerABI.cpp"
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_69ac6.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_69ac6.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_69ac6.exe /implib:cmTC_69ac6.lib /pdb:cmTC_69ac6.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
         
       exitCode: 0
   -
@@ -1344,7 +1344,7 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
-        link line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_3e701.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_3e701.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_3e701.exe /implib:cmTC_3e701.lib /pdb:cmTC_3e701.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."] ==> linker [C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe]
+        link line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\JetBrains\\CLion 2026.3.1\\plugins\\cmake\\bin\\cmake\\win\\x64\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_69ac6.dir --rc="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" --mt="C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe" --manifests  -- "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe" /nologo CMakeFiles\\cmTC_69ac6.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_69ac6.exe /implib:cmTC_69ac6.lib /pdb:cmTC_69ac6.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."] ==> linker [C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe]
         linker tool for 'CXX': C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/link.exe 
         implicit libs: []
         implicit objs: []
