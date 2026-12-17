@@ -67,7 +67,7 @@ namespace LaserRender {
 }
 
 namespace SpriteRender {
-	GLuint VBO, VAO, SHAD, TEX_ETAMA, U_SPR, TEX_ENM,TEX_PL,TEX_DROP;
+	GLuint VBO, VAO, SHAD, TEX_ETAMA, U_SCL, U_SPR, TEX_ENM,TEX_PL,TEX_DROP,TEX_ASCII;
 	void prepareGLProgram() {
 		SHAD = CreateShader("sprite");
 
@@ -117,12 +117,14 @@ namespace SpriteRender {
 		//================UNIFORMS===================
 
 		U_SPR = glGetUniformLocation(SHAD, "uSprite");
+		U_SCL = glGetUniformLocation(SHAD, "uScale");
 
 		//================TEXTURE===================
 		SpriteRender::TEX_ETAMA = CreateTexture("res/sprites/etama.png");
 		SpriteRender::TEX_ENM = CreateTexture("res/sprites/enemy.png");
 		SpriteRender::TEX_PL = CreateTexture("res/sprites/player/pl00/pl00.png");
 		SpriteRender::TEX_DROP = CreateTexture("res/sprites/item.png");
+		SpriteRender::TEX_ASCII = CreateTexture("res/sprites/ascii_1280.png");
 		glUniform1i(glGetUniformLocation(SHAD, "colorTex0"), 0);
 
 		//================UNBIND===================

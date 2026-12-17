@@ -38,13 +38,14 @@ bool gameLoop() {
 		enemyLoop();
 		dropLoop();
 
+		uiLoop();
+
 		glUseProgram(LaserRender::SHAD);
 		glBindVertexArray(LaserRender::VAO);
 		glBindBuffer(GL_ARRAY_BUFFER, LaserRender::VBO);
 		glBindBuffer(GL_SHADER_STORAGE_BUFFER, LaserRender::SSBO);
 		laserLoop();
 
-		uiLoop();
 		//laserUpdate();
 
 		lastTime = chrono::steady_clock::now();

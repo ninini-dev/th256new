@@ -27,8 +27,18 @@ void DropGUI()
 
     ImGui::Text("Editing entry: %d", selected);
 
-    if (ImGui::InputInt("Type", &type))
-        data.type = std::clamp(type, 0, 255);
+    enum ScoreType {
+
+    };
+
+    static const char* combo[] = {
+    "POWER_UP", "HP_FRAG", "HP_UP", "BOMB_FRAG", "BOMB_UP", "FULL", "POWER", "FAITH"
+            };
+
+    int typeValue =data.type;
+    if (ImGui::Combo("Type", &typeValue, combo, IM_ARRAYSIZE(combo))) {
+          data.type  = static_cast<uint8_t>(typeValue);
+    }
 
     if (ImGui::InputInt("Amount", &amount))
         data.amount = std::clamp(amount, 0, 255);

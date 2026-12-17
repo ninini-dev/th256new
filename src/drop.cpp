@@ -18,6 +18,12 @@ namespace Drop {
 	int count = 0;
 
 	static const GLfloat u_sprite[128]{
+	0.0/8.0,.5,2.0 / 16.0,.5,
+	1.0/8.0,.5,2.0 / 16.0,.5,
+	2.0/8.0,.5,2.0 / 16.0,.5,
+	3.0/8.0,.5,2.0 / 16.0,.5,
+	4.0/8.0,.5,2.0 / 16.0,.5,
+	5.0/8.0,.5,2.0 / 16.0,.5,
 	6.0/8.0,.75,1.0 / 16.0,.25,
 	6.5 / 8.0,.75,1.0 / 16.0,.25
 	};
@@ -39,8 +45,20 @@ namespace Drop {
 		//sprite
 		off += offSize;
 		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLint), s);
+		off += offSize;
+		GLfloat alpha = 0;
+		glClearBufferSubData(
+			GL_ARRAY_BUFFER,
+			GL_R32F,
+			off,
+			sizeof(GLfloat) * count,
+			GL_RED,
+			GL_FLOAT,
+			&alpha
+		);
 		//draw
 		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);//IDK why (count+1) fails
+
 	}
 }
 using namespace Drop;
@@ -106,7 +124,6 @@ void dropLoop() {
 			float dy = y[i] - pl_y;
 			if (pl_y > 0.8 || dx * dx + dy * dy < .2f * .2f) {
 				c[i] = true;
-				s[i] = 1;
 				continue;
 			}
 

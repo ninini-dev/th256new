@@ -12,7 +12,7 @@ namespace LaserRender {
 	extern GLfloat* PTR;
 }
 namespace SpriteRender {
-	extern GLuint VBO, VAO, SHAD, TEX_ETAMA, U_SPR, TEX_ENM,TEX_PL, TEX_DROP;
+	extern GLuint VBO, VAO, SHAD, TEX_ETAMA, U_SPR, U_SCL, TEX_ENM,TEX_PL, TEX_DROP,TEX_ASCII;
 }
 
 extern float time_step;

@@ -9,3 +9,4 @@ namespace Score {
 }
 void uiLoop();
 void getItem(ScoreType type);
+void newScoreText(float px, float py, size_t value);

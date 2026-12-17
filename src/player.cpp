@@ -34,12 +34,20 @@ namespace Player {
 		0.0625*4,0.25 + 0.0625*2,0.0625,0.0625,
 
 	};
+	static const GLfloat u_scale[64]{
+		0.25,0.0625,
+		0.0625,0.0625,
+		0.125,0.1875,
+		0.0625,0.0625,
+
+	};
 
 	int activeOrbs = 1;
 #define RESERVED (b_count + 5)
 	void render() {
 
 		glUniform4fv(SpriteRender::U_SPR, 32, (const GLfloat*)u_sprite);
+		glUniform4fv(SpriteRender::U_SCL, 16, (const GLfloat*)u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_PL);
 
 		int off = 16 * sizeof(GLfloat);

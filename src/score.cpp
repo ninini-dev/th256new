@@ -1,7 +1,7 @@
 #include <cstdint>
 #include <own/score.h>
 #include <own/glindex.h>
-
+#include <own/player.h>
 namespace Score {
 	uint16_t Power = 100, Hp, Bomb, Faith;
 	uint64_t AcScore, HiScore;
@@ -9,230 +9,138 @@ namespace Score {
 
 using namespace Score;
 void getItem(ScoreType type) {
+	size_t points=0;
 	switch (type)
 	{
 	case POWER_UP:
 		Power+=100;
 		if (Power > 400)Power = 400;
+		points=500;
 		break;
 	case HP_FRAG:
 		Hp += 40;
+		points=500;
 		break;
 	case HP_UP:
 		Hp += 120;
+		points=1500;
 		break;
 	case BOMB_FRAG:
 		Bomb += 40;
+		points=500;
 		break;
 	case BOMB_UP:
 		Bomb += 120;
+		points=1500;
 		break;
 	case FULL:
 		Power = 400;
+		points=3000;
 		break;
 	case POWER:
 		Power++;
 		if (Power > 400)Power = 400;
+		points=100;
 		break;
 	case FAITH:
 		Faith+=10;
-		AcScore += Faith;
+		points=Faith;
 		break;
 	default:
 		break;
 	}
 	//TEMP TEST
-	AcScore += 2654;
+	AcScore += points;
+	newScoreText(pl_x,pl_y,points);
 }
 #include <glm/vec2.hpp>
 using namespace glm;
-//20,7F
-//18
-
-//30-39
-//57,56,73,78,54
-
-
-struct Font
-{
-	char* g;
-};
-Font font_a;
-void loadFont() {
-
-	font_a.g = new char[15];
-	int j = 0;
-	for (char i = 0x30; i <= 0x39; )
-	{
-		font_a.g[j] = i;
-		i++;
-		j++;
-	}
-	char temp[] = {
-	0x57,0x56,0x73,0x78,0x54
-	};
-	for (size_t i = 0; i < 5; i++)
-	{
-		font_a.g[j] = temp[i];
-		j++;
-	}
-}
 #include <own/shader.h>
 #include <own/texture.h>
-GLuint VBO, VAO,TEX,SHAD;
-void loadShader() {
-
-	SHAD = CreateShader("ui");
-	glGenVertexArrays(1, &VAO);
-	glBindVertexArray(VAO);
-
-	//================VBO===================
-	const GLfloat quadVertices[] = {
-		 0,1,// Arriba-Izquierda
-		 0,0,// Abajo-Izquierda
-		 1,1,// Arriba-Derecha
-		 1,0// Abajo-Derecha
-	};
-	glGenBuffers(1, &VBO);
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-
-	const size_t vertexSize = sizeof(quadVertices);
-	const size_t instanceSize = 2 * sizeof(GLuint);
-	
-	glBufferData(
-		GL_ARRAY_BUFFER,
-		vertexSize + 1024 * sizeof(GLuint) * 2,
-		nullptr,
-		GL_DYNAMIC_DRAW
-	);
-
-	glBufferSubData(
-		GL_ARRAY_BUFFER,
-		0,
-		vertexSize,
-		quadVertices
-	);
-
-	glVertexAttribPointer(
-		0, 2, GL_FLOAT, GL_FALSE,
-		2 * sizeof(GLfloat), (void*)0
-	);
-	glEnableVertexAttribArray(0);
-
-	// Atributo 1: INDEX
-	glVertexAttribIPointer(
-		1, 1, GL_UNSIGNED_INT,
-		instanceSize, (void*)vertexSize
-	);
-	glEnableVertexAttribArray(1);
-	glVertexAttribDivisor(1, 1);
-
-	// Atributo 2: ACUM
-	glVertexAttribIPointer(
-		2, 1, GL_UNSIGNED_INT,
-		instanceSize, (void*)(vertexSize + sizeof(GLuint))
-	);
-	glEnableVertexAttribArray(2);
-	glVertexAttribDivisor(2, 1);
-
-	TEX = CreateTexture("res/sprites/ascii_1280.png");
-	glUniform1i(glGetUniformLocation(SHAD, "colorTex0"), 0);
-
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
-	glBindVertexArray(0);
-}
-int uiInit() {
-	loadFont();
-	loadShader();
-
-	return 0;
-}
-int uiDel() {
-	delete[] font_a.g;
-	return 0;
-}
-
-int getDigit(uint64_t n, int x) {
-while (x-- > 0)
-n /= 10;
-
-return n % 10;
-}
-void drawText(vec2 cursor, GLuint* arr, GLsizei size, GLsizei count) {
-
-	glUniform2f(
-		glGetUniformLocation(SHAD, "cursor"),
-		cursor.x, cursor.y
-	);
-
-	glBufferSubData(GL_ARRAY_BUFFER, sizeof(GLuint) * 8, size, arr);
-
-	glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);
-}
-int digitCount(uint64_t n) {
-    int count = 0;
-    do {
-        count++;
-        n /= 10;
-    } while (n != 0);
-
-    return count;
-}
 #include <iostream>
-void scoreDraw() {
-	int digits = digitCount(AcScore);
-	GLuint test[30] = {};
-
-	int acum = 0;
-	int count = 0;
-
-	for (int i = digits - 1; i >= 0; i--) {
-
-		// Insertar coma despu�s de cada grupo de 3
-		if (i != digits - 1 && (i + 1) % 3 == 0) {
-			acum += 2;
-			test[count++] = 14; // ID coma
-			test[count++] = acum;
-			acum += 2;
-		}
-
-		int digit = getDigit(AcScore, i);
-
-		test[count++] = digit;
-		test[count++] = acum;
-
-		acum += 10;
-	}
-	drawText(vec2(100, 730), test, sizeof(GLuint)*count,count/2);
-}
+//static char scoreFont[]="0123456789./,";
 #include <string>
-void WIPDRAW() {
+namespace Particle {
+#define MAX_PARTICLES 1024
+float x[MAX_PARTICLES]={};
+float y[MAX_PARTICLES]={};
+GLuint c[MAX_PARTICLES]={};
+float a[MAX_PARTICLES]={};
+size_t count=0;
+}
+using namespace Particle;
+#include <string>
+void newScoreText(float px, float py, size_t value) {
+	float offX = 0, acum=0;
+	do {
+		if (count >= MAX_PARTICLES) return;
 
-	static char scoreFont[]="0123456789./,";
+		x[count] = px + offX;
+		y[count] = py;
+		c[count] = (value % 10) << 16;
+		a[count] = 0;
+
+		acum++;
+		offX -= 24.0f / 800.0f;
+		value /= 10;
+		count++;
+
+	} while (value > 0);
+	for (int j=0;j<acum;j++)
+		x[count-1-j] += (acum-1)*24.0*.5/800.0;
+
+}
+void delP(size_t i) {
+	count--;
+	x[i] = x[count];
+	y[i] = y[count];
+	c[i] = c[count];
+	a[i] = a[count];
+}
+void WIPDRAW2() {
+
+	static const GLfloat u_sprite[128] {
+		0,	0, 16.0/512.0,16.0/512.0,
+	};
+	glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ASCII);
+	glUniform4fv(SpriteRender::U_SPR, 32, (const GLfloat*)u_sprite);
+
 	static char pickUpFont[]="0123456789";
 
-	glUseProgram(SHAD);
-	glBindVertexArray(VAO);
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBindTexture(GL_TEXTURE_2D, TEX);
+	for (int i=0; i < count;) {
+		y[i]+=time_step*0.25;
+		a[i]+=time_step*2;
+		if (a[i]>=1) {
+			delP(i);
+			continue;
+		}
+		i++;
+	}
+	//pos x
+	int off = 16 * sizeof(GLfloat);
+	int offSize = MAX_BULLET * sizeof(GLfloat);
+	glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), x);
+	//pos y
+	off += offSize;
+	glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), y);
+	off += offSize;
+	GLuint uzero=0;
+	glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off + sizeof(GLuint), count * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &uzero);
+	//sprite
+	off += offSize;
+	glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLint), c);
+	//sprite
+	off += offSize;
+	glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), a);
+	glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);//IDK why (count+1) fails
 
-	glUniform2f(
-		glGetUniformLocation(SHAD, "screenSize"),
-		800, 800
-	);
-
-	GLuint arr[30]={};
-	std::string s = std::to_string(Score::AcScore);
-	for (int i = (int)s.size() - 3; i > 0; i -= 3)
-		s.insert(i, ",");
-	for (int i=0;i<s.length();i++)
-		arr[i]= (GLuint)(strchr(scoreFont, s.at(i))-scoreFont);
-
-	drawText(vec2(100, 730), arr, sizeof(GLuint)*s.length(),s.length()/2);
 }
+#include <own/random.h>
 void uiLoop() {
-	static int init = uiInit();
+
+	//newP(getRandomRange(-.5,.5),getRandomRange(-.5,.5),169);
+
+	WIPDRAW2();
 	//uiDraw();
-	WIPDRAW();
+	//WIPDRAW();
 }

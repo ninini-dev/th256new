@@ -7,6 +7,7 @@ layout (location = 3) in uint aDeg;
 layout (location = 4) in int aSprite;
 layout (location = 5) in float aAlpha;
 uniform vec4[32] uSprite;
+uniform vec2[32] uScale;
 out vec2 TexCoord;
 out float Alpha;
 
@@ -38,7 +39,7 @@ void main() {
     int spriteIndex = aSprite & 0xFFFF;
     int spriteOffset = (aSprite >> 16) & 0xFFFF;
     
-    vec2 worldPos = aQuadPos.xy * uSprite[spriteIndex].zw;
+    vec2 worldPos = aQuadPos.xy * uScale[spriteIndex];
     //TexCoord=vec2(0,0);
     float adX = sinCosTable[aDeg];
     float adY = sinCosTable[aDeg+64];
