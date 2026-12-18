@@ -35,6 +35,7 @@ set(OLD_GLOB
   "C:/Users/W10/Desktop/DEV/th256-master/include/imgui/imstb_textedit.h"
   "C:/Users/W10/Desktop/DEV/th256-master/include/imgui/imstb_truetype.h"
   "C:/Users/W10/Desktop/DEV/th256-master/include/own/bezier.h"
+  "C:/Users/W10/Desktop/DEV/th256-master/include/own/boss.h"
   "C:/Users/W10/Desktop/DEV/th256-master/include/own/bullet.h"
   "C:/Users/W10/Desktop/DEV/th256-master/include/own/drop.h"
   "C:/Users/W10/Desktop/DEV/th256-master/include/own/ecl.h"
@@ -361,6 +362,7 @@ endif()
 # SOURCES at CMakeLists.txt:28 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "C:/Users/W10/Desktop/DEV/th256-master/src/*.cpp")
 set(OLD_GLOB
+  "C:/Users/W10/Desktop/DEV/th256-master/src/boss.cpp"
   "C:/Users/W10/Desktop/DEV/th256-master/src/bullet.cpp"
   "C:/Users/W10/Desktop/DEV/th256-master/src/drop.cpp"
   "C:/Users/W10/Desktop/DEV/th256-master/src/ecl.cpp"

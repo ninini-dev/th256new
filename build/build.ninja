@@ -49,6 +49,16 @@ cmake_ninja_workdir = C$:\Users\W10\Desktop\DEV\th256-master\build\
 
 build cmake_object_order_depends_target_th256: phony || .
 
+build CMakeFiles\th256.dir\src\boss.cpp.obj: CXX_COMPILER__th256_unscanned_Debug C$:\Users\W10\Desktop\DEV\th256-master\src\boss.cpp || cmake_object_order_depends_target_th256
+  CONFIG = Debug
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi
+  INCLUDES = -IC:\Users\W10\Desktop\DEV\th256-master\include -IC:\Users\W10\Desktop\DEV\th256-master\include\GLFW -IC:\Users\W10\Desktop\DEV\th256-master\include\KHR -IC:\Users\W10\Desktop\DEV\th256-master\include\editor -IC:\Users\W10\Desktop\DEV\th256-master\include\glad -IC:\Users\W10\Desktop\DEV\th256-master\include\glm -IC:\Users\W10\Desktop\DEV\th256-master\include\glm\detail -IC:\Users\W10\Desktop\DEV\th256-master\include\glm\ext -IC:\Users\W10\Desktop\DEV\th256-master\include\glm\gtc -IC:\Users\W10\Desktop\DEV\th256-master\include\glm\gtx -IC:\Users\W10\Desktop\DEV\th256-master\include\glm\simd -IC:\Users\W10\Desktop\DEV\th256-master\include\imgui -IC:\Users\W10\Desktop\DEV\th256-master\include\own
+  OBJECT_DIR = CMakeFiles\th256.dir
+  OBJECT_FILE_DIR = CMakeFiles\th256.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\th256.dir\
+  TARGET_PDB = th256.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles\th256.dir
+
 build CMakeFiles\th256.dir\src\bullet.cpp.obj: CXX_COMPILER__th256_unscanned_Debug C$:\Users\W10\Desktop\DEV\th256-master\src\bullet.cpp || cmake_object_order_depends_target_th256
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi
@@ -307,7 +317,7 @@ build CMakeFiles\th256.dir\src\texture.cpp.obj: CXX_COMPILER__th256_unscanned_De
 #############################################
 # Link the executable th256.exe
 
-build th256.exe: CXX_EXECUTABLE_LINKER__th256_Debug CMakeFiles\th256.dir\src\bullet.cpp.obj CMakeFiles\th256.dir\src\drop.cpp.obj CMakeFiles\th256.dir\src\ecl.cpp.obj CMakeFiles\th256.dir\src\editor\enemy_editor.cpp.obj CMakeFiles\th256.dir\src\enemy.cpp.obj CMakeFiles\th256.dir\src\glad.c.obj CMakeFiles\th256.dir\src\imgui\imgui.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_demo.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_draw.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_impl_glfw.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_impl_opengl3.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_tables.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_widgets.cpp.obj CMakeFiles\th256.dir\src\input.cpp.obj CMakeFiles\th256.dir\src\laser.cpp.obj CMakeFiles\th256.dir\src\main.cpp.obj CMakeFiles\th256.dir\src\nmath.cpp.obj CMakeFiles\th256.dir\src\player.cpp.obj CMakeFiles\th256.dir\src\random.cpp.obj CMakeFiles\th256.dir\src\render.cpp.obj CMakeFiles\th256.dir\src\score.cpp.obj CMakeFiles\th256.dir\src\shader.cpp.obj CMakeFiles\th256.dir\src\shooter.cpp.obj CMakeFiles\th256.dir\src\stb.cpp.obj CMakeFiles\th256.dir\src\texture.cpp.obj
+build th256.exe: CXX_EXECUTABLE_LINKER__th256_Debug CMakeFiles\th256.dir\src\boss.cpp.obj CMakeFiles\th256.dir\src\bullet.cpp.obj CMakeFiles\th256.dir\src\drop.cpp.obj CMakeFiles\th256.dir\src\ecl.cpp.obj CMakeFiles\th256.dir\src\editor\enemy_editor.cpp.obj CMakeFiles\th256.dir\src\enemy.cpp.obj CMakeFiles\th256.dir\src\glad.c.obj CMakeFiles\th256.dir\src\imgui\imgui.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_demo.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_draw.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_impl_glfw.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_impl_opengl3.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_tables.cpp.obj CMakeFiles\th256.dir\src\imgui\imgui_widgets.cpp.obj CMakeFiles\th256.dir\src\input.cpp.obj CMakeFiles\th256.dir\src\laser.cpp.obj CMakeFiles\th256.dir\src\main.cpp.obj CMakeFiles\th256.dir\src\nmath.cpp.obj CMakeFiles\th256.dir\src\player.cpp.obj CMakeFiles\th256.dir\src\random.cpp.obj CMakeFiles\th256.dir\src\render.cpp.obj CMakeFiles\th256.dir\src\score.cpp.obj CMakeFiles\th256.dir\src\shader.cpp.obj CMakeFiles\th256.dir\src\shooter.cpp.obj CMakeFiles\th256.dir\src\stb.cpp.obj CMakeFiles\th256.dir\src\texture.cpp.obj
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -MDd -Zi
   LINK_FLAGS = /machine:x64 /debug /INCREMENTAL /subsystem:console /DEBUG

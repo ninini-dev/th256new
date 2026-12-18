@@ -37,7 +37,9 @@ add_executable(th256 ${SOURCES}
         include/editor/editor_sh.h
         include/editor/editor_ecl.h
         include/own/ecl.h
-        include/editor/editor_file.h)
+        include/editor/editor_file.h
+        src/boss.cpp
+        include/own/boss.h)
 
 # Directorios de headers
 target_include_directories(th256 PRIVATE

@@ -103,7 +103,7 @@ void WIPDRAW2() {
 		0,	0, 16.0/512.0,16.0/512.0,
 	};
 	static const GLfloat u_scale[64] {
-		0.0,16.0/800.0,
+		24.0/800.0,24.0/800.0,
 	};
 	glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ASCII);
 	glUniform4fv(SpriteRender::U_SPR, 32,u_sprite);

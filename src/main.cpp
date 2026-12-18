@@ -18,6 +18,7 @@ using namespace glm;
 
 float time_step = 1.0 / 60.0;
 
+#include <boss.h>
 bool gameLoop() {
 	static auto lastTime = chrono::steady_clock::now();
 
@@ -46,7 +47,7 @@ bool gameLoop() {
 		glBindBuffer(GL_ARRAY_BUFFER, LaserRender::VBO);
 		glBindBuffer(GL_SHADER_STORAGE_BUFFER, LaserRender::SSBO);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-
+		bossLoop();
 		laserLoop();
 
 		//laserUpdate();
