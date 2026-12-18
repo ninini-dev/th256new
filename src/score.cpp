@@ -102,8 +102,12 @@ void WIPDRAW2() {
 	static const GLfloat u_sprite[128] {
 		0,	0, 16.0/512.0,16.0/512.0,
 	};
+	static const GLfloat u_scale[64] {
+		0.0,16.0/800.0,
+	};
 	glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ASCII);
-	glUniform4fv(SpriteRender::U_SPR, 32, (const GLfloat*)u_sprite);
+	glUniform4fv(SpriteRender::U_SPR, 32,u_sprite);
+	glUniform2fv(SpriteRender::U_SCL, 32,u_scale);
 
 	static char pickUpFont[]="0123456789";
 

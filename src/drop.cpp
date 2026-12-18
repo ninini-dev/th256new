@@ -28,8 +28,19 @@ namespace Drop {
 	6.5 / 8.0,.75,1.0 / 16.0,.25
 	};
 
+	static const GLfloat u_scale[128] {
+		64.0/800.0, 64/800.0,
+		64.0/800.0, 64/800.0,
+		64.0/800.0, 64/800.0,
+		64.0/800.0, 64/800.0,
+		64.0/800.0, 64/800.0,
+		64.0/800.0, 64/800.0,
+		32.0/800.0, 32/800.0,
+		32.0/800.0, 32/800.0,
+	};
 	void render() {
-		glUniform4fv(SpriteRender::U_SPR, 32, (const GLfloat*)u_sprite);
+		glUniform4fv(SpriteRender::U_SPR, 32, u_sprite);
+		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_DROP);
 
 		int off = 16 * sizeof(GLfloat);

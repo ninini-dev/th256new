@@ -32,6 +32,7 @@ bool gameLoop() {
 		glUseProgram(SpriteRender::SHAD);
 		glBindVertexArray(SpriteRender::VAO);
 		glBindBuffer(GL_ARRAY_BUFFER, SpriteRender::VBO);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 		bulletLoop();
 		playerLoop();
@@ -44,6 +45,8 @@ bool gameLoop() {
 		glBindVertexArray(LaserRender::VAO);
 		glBindBuffer(GL_ARRAY_BUFFER, LaserRender::VBO);
 		glBindBuffer(GL_SHADER_STORAGE_BUFFER, LaserRender::SSBO);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+
 		laserLoop();
 
 		//laserUpdate();

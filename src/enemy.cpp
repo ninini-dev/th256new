@@ -62,8 +62,8 @@ namespace Enemy {
 	}
 
 	void render() {
-		glUniform4fv(SpriteRender::U_SPR, 32, (const GLfloat*)u_sprite);
-		glUniform4fv(SpriteRender::U_SCL, 16, (const GLfloat*)u_scale);
+		glUniform4fv(SpriteRender::U_SPR, 32, u_sprite);
+		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ENM);
 
 		int off = 16 * sizeof(GLfloat);
@@ -76,10 +76,12 @@ namespace Enemy {
 		//dir
 		off += offSize;
 		GLuint uzero=0;
-		glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off + sizeof(GLuint), count * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &uzero);
+		glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off, count * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &uzero);
 		//sprite
 		off += offSize;
 		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLint), sprite);
+		off += offSize;
+		glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off, count * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &uzero);
 		//draw
 		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);//IDK why (count+1) fails
 	}

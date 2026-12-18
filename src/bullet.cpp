@@ -35,8 +35,8 @@ namespace Bullet {
 	};
 
 	void render() {
-		glUniform4fv(SpriteRender::U_SPR, 32, (const GLfloat*)u_sprite);
-		glUniform4fv(SpriteRender::U_SCL, 16, (const GLfloat*)u_scale);
+		glUniform4fv(SpriteRender::U_SPR, 32, u_sprite);
+		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ETAMA);
 
 
