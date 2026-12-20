@@ -49,49 +49,18 @@ namespace Player {
 		glUniform4fv(SpriteRender::U_SPR, 32, u_sprite);
 		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_PL);
-
-		int off = 16 * sizeof(GLfloat);
-		int offSize = MAX_BULLET * sizeof(GLfloat);
-		//pos x
-		glBufferSubData(GL_ARRAY_BUFFER, off, RESERVED* sizeof(GLfloat), b_x);
-		//pos y
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, RESERVED * sizeof(GLfloat), b_y);
-		//dir X
-		off += offSize;
-		//glBufferSubData(GL_ARRAY_BUFFER, off, sizeof(GLuint), &u0d);
-		glBufferSubData(GL_ARRAY_BUFFER, off, RESERVED * sizeof(GLuint), bh_dir);
-		//glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off, (bf_count+1) * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &u90d);
-		//sprite
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, RESERVED * sizeof(GLint), sprite);
-		off += offSize;
-		GLfloat zero = 0, alpha = .5;
+		RenderFunc::SetX(b_x,RESERVED);
+		RenderFunc::SetY(b_y,RESERVED);
+		RenderFunc::SetDir(bh_dir,RESERVED);
+		RenderFunc::SetSprite(sprite,RESERVED);
+		GLfloat fzero = 0, alpha = .5;
 		GLfloat alphaList[] = {0,0,0,0,0};
 		for (size_t i = 1; i < 5; i++)
 			alphaList[i] = i <= activeOrbs ? 0 : 1;
-		glBufferSubData(GL_ARRAY_BUFFER, off, RESERVED * sizeof(GLfloat), alphaList);
-		glClearBufferSubData(
-			GL_ARRAY_BUFFER,
-			GL_R32F,
-			off+ 5 * sizeof(GLfloat),
-			sizeof(GLfloat) * (b_count),
-			GL_RED,
-			GL_FLOAT,
-			&alpha
-		);
-		//draw
-		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, RESERVED);
-
-		glClearBufferSubData(
-			GL_ARRAY_BUFFER,
-			GL_R32F,
-			off,
-			sizeof(GLfloat) * RESERVED,
-			GL_RED,
-			GL_FLOAT,
-			&zero
-		);
+		RenderFunc::SetAlpha(&alpha,RESERVED,true);
+		RenderFunc::SetAlpha(alphaList,5);
+		RenderFunc::Draw(RESERVED);
+		RenderFunc::SetAlpha(&fzero,RESERVED,true);
 	}
 
 	void new_ptama(float px, float py, bool isHom) {

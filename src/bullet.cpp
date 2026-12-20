@@ -38,26 +38,13 @@ namespace Bullet {
 		glUniform4fv(SpriteRender::U_SPR, 32, u_sprite);
 		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ETAMA);
-
-
-		int off = 16 * sizeof(GLfloat);
-		int offSize = MAX_BULLET * sizeof(GLfloat);
-		
-		//pos x
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), x);
-		//pos y
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), y);
-		off += offSize;
-		//glBufferSubData(GL_ARRAY_BUFFER, off, sizeof(GLuint), &u0d);
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLuint), dir);
-		//sprite
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLint), sprite);
-		//sprite
-		off += offSize;
-		//draw	
-		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);//IDK why (count+1) fails
+		RenderFunc::SetX(x,count);
+		RenderFunc::SetY(y,count);
+		RenderFunc::SetDir(dir,count);
+		RenderFunc::SetSprite(sprite,count);
+		float fzero=0;
+		RenderFunc::SetAlpha(&fzero,count,true);
+		RenderFunc::Draw(count);
 	}
 
 	void clear() {

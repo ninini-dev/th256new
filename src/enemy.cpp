@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <own/enemy.h>
 #include <own/bullet.h>
 #include <own/glindex.h>
@@ -7,6 +8,10 @@
 #include <own/drop.h>
 #include <own/shooter.h>
 #include <own/laser.h>
+
+#include "boss.h"
+#include "vec2.hpp"
+
 namespace Enemy {
 	float x[MAX_ENM] = {};
 	float y[MAX_ENM] = {};
@@ -24,15 +29,67 @@ namespace Enemy {
 	uint16_t count=0;
 	uint8_t next_eid=1;
 	uint16_t drop[MAX_ENM] = {};
+	size_t yy_count=0;
+	float yy_x[MAX_ENM]={};
+	float yy_y[MAX_ENM]={};
+	int yy_sprite[MAX_ENM] = {};
+	float vs_x[MAX_ENM*5] = {};
+	float vs_y[MAX_ENM*5] = {};
+	int vs_sprite[MAX_ENM*5] = {};
+	float vs_scale[MAX_ENM*5] = {};
+	size_t vs_count=0;
 
 	static const GLfloat u_sprite[128]{
-	0,	0.9375,0.09375,0.0625,
-	0,	0.75,0.09375,0.0625,
+		0,	0.9375,0.09375,0.0625,	//BLUE MAID
+		0,	0.75,0.09375,0.0625,	//RED MAID
+		0.5,0.3125,0.0625,0.0625,	//BLUE LIL
+		0.75,0.3125,0.0625,0.0625,	//RED LIL
+		0.5,0.125,0.0625,0.0625,		//GREEN LIL
+		0.75,0.125,0.0625,0.0625,	//YELLOW LIL
+		0.625,0.90625,0.09375,0.09375, //RED PONY
+		0.625,0.625,0.09375,0.09375,	//BLUE PONY
+		0,0.25,0.125,0.125, //SUN
+		0,0.5625,0.0625,0.0625,
+		0,0.5,0.0625,0.0625,
+		0,0.4375,0.0625,0.0625,
+		0,0.375,0.0625,0.0625,
+		0.375,1-0.0625,0.0625,0.0625,
+		0.375,1-2*0.0625,0.0625,0.0625,
+		0.375,1-3*0.0625,0.0625,0.0625,
+		//0.25,0.5625,0.0625,0.0625, //yy
+		//0,0.5,0.0625,0.0625, //yy orb
+		//0.25,0.5,0.0625,0.0625, //yy circle
+		//RED FIRE
+		//GREEN FIRE
+		//BLUE FIRE
+		//YELLOW FIRE
+		//YY
+		//YYCICLE
+		//YY ORBS
+
 	};
 
 	static const GLfloat u_scale[64]{
 		0.09375,0.0625,
 		0.09375,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		.09375,.09375,
+		.09375,.09375,
+		0.125,0.125,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		0.0625,0.0625,
+		//0.0625,0.0625,
+		//0.0625,0.0625,
+		//0.0625,0.0625,
+
 	};
 
 	bool isAlive(uint8_t i, uint8_t e) {
@@ -46,7 +103,7 @@ namespace Enemy {
 		uint16_t n_i = 0;
 		uint16_t n_eid = 0;
 		float n_d2 = 10;
-		for (size_t i = 0; i < count; i++)
+		for (size_t i = 0; i < count+Boss::getCount(); i++)
 		{
 			float dx = x[i] - px;
 			float dy = y[i] - py;
@@ -60,31 +117,61 @@ namespace Enemy {
 		bh_tar = n_i;
 		bh_eid = n_eid;
 	}
-
+	void rendFary() {
+		RenderFunc::SetX(x,count);
+		RenderFunc::SetY(y,count);
+		GLuint uzero=0;
+		RenderFunc::SetDir(&uzero,count,true);
+		RenderFunc::SetSprite(sprite,count);
+		GLfloat fzero=0;
+		RenderFunc::SetAlpha(&fzero,count,true);
+		RenderFunc::Draw(count);
+	}
+	void rendYY() {
+		RenderFunc::SetX(yy_x,yy_count);
+		RenderFunc::SetY(yy_y,yy_count);
+		static GLuint udir = 0;
+		udir+=2;
+		if (udir>255)udir=0;
+		RenderFunc::SetDir(&udir,count,true);
+		RenderFunc::SetSprite(yy_sprite,count);
+		RenderFunc::Draw(yy_count);
+		for (size_t i = 0; i < yy_count; i++)
+			yy_sprite[i]++;
+		RenderFunc::SetSprite(yy_sprite,yy_count);
+		RenderFunc::Draw(yy_count);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+		static GLuint udir2 = 255;
+		udir2--;
+		if (udir2==0)udir2=255;
+		RenderFunc::SetDir(&udir2,yy_count,true);
+		GLfloat sc=1;
+		RenderFunc::SetScale(&sc,yy_count,true);
+		RenderFunc::Draw(yy_count);
+	}
+	void rendVS() {
+		//VS FIRE
+		RenderFunc::SetX(vs_x,vs_count);
+		RenderFunc::SetY(vs_y,vs_count);
+		RenderFunc::SetSprite(vs_sprite,vs_count);
+		RenderFunc::SetScale(vs_scale,vs_count);
+		RenderFunc::Draw(vs_count);
+	}
 	void render() {
 		glUniform4fv(SpriteRender::U_SPR, 32, u_sprite);
 		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ENM);
 
-		int off = 16 * sizeof(GLfloat);
-		int offSize = MAX_BULLET * sizeof(GLfloat);
-		//pos x
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), x);
-		//pos y
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), y);
-		//dir
-		off += offSize;
-		GLuint uzero=0;
-		glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off, count * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &uzero);
-		//sprite
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLint), sprite);
-		off += offSize;
-		glClearBufferSubData(GL_ARRAY_BUFFER, GL_R32UI, off, count * sizeof(GLuint), GL_RED_INTEGER, GL_UNSIGNED_INT, &uzero);
-		//draw
-		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);//IDK why (count+1) fails
-	}
+		rendYY();
+		rendVS();
+		GLfloat fzero=0;
+		RenderFunc::SetScale(&fzero,std::max(yy_count,vs_count),true);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		rendFary();
+
+
+}
 }
 using namespace Enemy;
 void new_enemy(float px,float py, EnemyData data) {
@@ -131,10 +218,6 @@ void kill_enm(uint16_t i) {
 	del_enm(i);
 }
 
-float calc_bez(float t, float p[3]) {
-	float c = 1 - t;
-	return 0 * c * c * c + p[0] * c * c * t * 3.f + p[1] * c * t * t * 3.f + p[2] * t * t * t;
-}
 void enmSh(int i) {
 	auto& data = sh_registry[0][sh_id[i]];
 
@@ -162,9 +245,37 @@ void enmSh(int i) {
 	sh_t[i]++;
 
 }
-
+void newVsP(float px,float py,int s) {
+	if (!(vs_count<MAX_ENM*5))return;
+	float rx,ry;
+	getRandomDirection(rx,ry);
+	vs_x[vs_count] =px+rx*.01;
+	vs_y[vs_count] =py+ry*.01;
+	vs_scale[vs_count]=0;
+	vs_sprite[vs_count]=s & 0xFFFF;
+	vs_count++;
+}
+void delVsP(int i) {
+	vs_count--;
+	vs_x[i]=vs_x[vs_count];
+	vs_y[i] = vs_y[vs_count];
+	vs_sprite[i] = vs_sprite[vs_count];
+	vs_scale[i] = vs_scale[vs_count];
+}
+void vsAnim() {
+	for (int i = 0; i < vs_count; ) {
+		vs_y[i]+=time_step*.25;
+		vs_scale[i]-=time_step*3;
+		if (vs_scale[i]<=-1.0f) {
+			delVsP(i);
+			continue;
+		}
+		i++;
+	}
+}
+#include <own/nmath.h>
 void enemyLoop() {
-	
+	yy_count=0;
 	for (size_t i = 0; i < count; )
 	{	
 		if (Player::collide(x[i], y[i], 0.3f, hp[i])) {
@@ -190,15 +301,33 @@ void enemyLoop() {
 
 		x[i] = p0x[i] + calc_bez(mv_t[i], mv_path_x[mv[i]]);
 		y[i] = p0y[i] + calc_bez(mv_t[i], mv_path_y[mv[i]]);
-		
-		
-		sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 3) << 16);//index|offset
 
+
+		if((sprite[i] & 0xFFFF)<13) {
+			if ((sprite[i] & 0xFFFF)<9)
+				sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 3) << 16);//index|offset
+			else{
+				sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 7) << 16);//index|offset
+				newVsP(x[i],y[i],sprite[i]);
+				}
+		}else {
+			yy_x[yy_count]=x[i];
+			yy_y[yy_count]=y[i];
+			yy_sprite[yy_count]=sprite[i]+1;
+			yy_count++;
+		}
 		enmSh(i);
-		
+
 		i++;
 	}
+	eid[count]=99;
+	x[count]=Boss::getX()[0];
+	y[count]=Boss::getY()[0];
+	if (Player::collide(x[count], y[count], 0.3f, Boss::getHP()[0])) {
+		Boss::killBoss();
+	}
 
+	vsAnim();
 	Enemy::render();
 }
 void Enemy::clear() {

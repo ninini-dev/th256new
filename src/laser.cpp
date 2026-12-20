@@ -128,9 +128,13 @@ void laserLoop() {
 	}
 	a = 0;
 
+	const GLfloat texw=0.0625;
+	glUniform1f(U_TEXW, texw);
 	glUniform1uiv(U_HEAD, count, (const GLuint*)head);
 	glUniform1uiv(U_LEN, count, (const GLuint*)length);
 	glUniform1uiv(U_COLOR, count, (const GLuint*)color);
+	const GLfloat v2off[]={0,0};
+	glUniform2fv(U_OFF, 1, v2off);
 
 	glBindBuffer(GL_SHADER_STORAGE_BUFFER, SSBO);
 	glBufferSubData(
@@ -139,7 +143,7 @@ void laserLoop() {
 		sizeof(vec2) * count * MAX_LASER_LENGTH*2,  // cantidad de bytes
 		n_v           // datos
 	);
-	
+
 	glMultiDrawArrays(
 		GL_TRIANGLE_STRIP,
 		&first[0],

@@ -39,6 +39,7 @@ bool gameLoop() {
 		playerLoop();
 		enemyLoop();
 		dropLoop();
+		bossLoop();
 
 		uiLoop();
 
@@ -47,9 +48,9 @@ bool gameLoop() {
 		glBindBuffer(GL_ARRAY_BUFFER, LaserRender::VBO);
 		glBindBuffer(GL_SHADER_STORAGE_BUFFER, LaserRender::SSBO);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		bossLoop();
-		laserLoop();
 
+		laserLoop();
+		hpBarLoop();
 		//laserUpdate();
 
 		lastTime = chrono::steady_clock::now();

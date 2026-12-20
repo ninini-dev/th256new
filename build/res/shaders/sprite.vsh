@@ -6,6 +6,7 @@ layout (location = 2) in float aY;
 layout (location = 3) in uint aDeg;
 layout (location = 4) in int aSprite;
 layout (location = 5) in float aAlpha;
+layout (location = 6) in float aScale;
 uniform vec4[32] uSprite;
 uniform vec2[32] uScale;
 out vec2 TexCoord;
@@ -48,7 +49,7 @@ void main() {
         adX, adY
     );
     
-    worldPos = (rMat * worldPos) + vec2(aX, aY);
+    worldPos = (rMat * (aScale+1.0)* worldPos) + vec2(aX, aY);
     
     TexCoord = uSprite[spriteIndex].xy + aQuadPos.zw * uSprite[spriteIndex].zw;
     TexCoord.x += spriteOffset * uSprite[spriteIndex].z;

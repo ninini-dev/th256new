@@ -8,11 +8,25 @@
 #define MAX_DROP 1024
 
 namespace LaserRender {
-	extern GLuint VBO, VAO, SHAD, TEX, U_LEN, U_HEAD, U_COLOR,SSBO;
+	extern GLuint VBO, VAO, SHAD, TEX, U_LEN, U_HEAD, U_COLOR,U_TEXW,SSBO,U_OFF;
 	extern GLfloat* PTR;
 }
 namespace SpriteRender {
 	extern GLuint VBO, VAO, SHAD, TEX_ETAMA, U_SPR, U_SCL, TEX_ENM,TEX_PL, TEX_DROP,TEX_ASCII;
 }
+namespace BossRender {
+	extern GLuint TEX_LIFE_BAR, TEX_BOSS;
+	void setTexture(int i);
+}
+namespace RenderFunc {
+	void SetX(float* value,size_t count, bool clearMode=false);
+	void SetY(float* value,size_t count, bool clearMode=false);
+	void SetDir(GLuint* value,size_t count, bool clearMode=false);
+	void SetSprite(int* value,size_t count, bool clearMode=false);
+	void SetAlpha(float* value,size_t count, bool clearMode=false);
+	void SetScale(float* value,size_t count, bool clearMode=false);
+	void Draw(size_t count);
 
+
+}
 extern float time_step;

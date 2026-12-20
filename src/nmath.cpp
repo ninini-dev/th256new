@@ -77,3 +77,7 @@ int8_t atan8(int32_t x, int32_t y) {
 
 	return (uint8_t)angle;
 }
+float calc_bez(float t, float p[3]) {
+	float c = 1 - t;
+	return 0 * c * c * c + p[0] * c * c * t * 3.f + p[1] * c * t * t * 3.f + p[2] * t * t * t;
+}

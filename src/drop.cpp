@@ -43,33 +43,11 @@ namespace Drop {
 		glUniform2fv(SpriteRender::U_SCL, 32, u_scale);
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_DROP);
 
-		int off = 16 * sizeof(GLfloat);
-		int offSize = MAX_BULLET * sizeof(GLfloat);
-		//pos x
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), x);
-		//pos y
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLfloat), y);
-		//dir
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLuint), d);
-		//sprite
-		off += offSize;
-		glBufferSubData(GL_ARRAY_BUFFER, off, count * sizeof(GLint), s);
-		off += offSize;
-		GLfloat alpha = 0;
-		glClearBufferSubData(
-			GL_ARRAY_BUFFER,
-			GL_R32F,
-			off,
-			sizeof(GLfloat) * count,
-			GL_RED,
-			GL_FLOAT,
-			&alpha
-		);
-		//draw
-		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);//IDK why (count+1) fails
-
+		RenderFunc::SetX(x,count);
+		RenderFunc::SetY(y,count);
+		RenderFunc::SetDir(d,count);
+		RenderFunc::SetSprite(s,count);
+		RenderFunc::Draw(count);
 	}
 }
 using namespace Drop;

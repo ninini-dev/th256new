@@ -11,9 +11,15 @@
 GLFWwindow* window;
 
 bool IsWindowOpen() { return !glfwWindowShouldClose(window); }
-
+#include <string>
+namespace BossRender{
+	GLuint TEX_LIFE_BAR, TEX_BOSS;
+	void setTexture(int i) {
+		TEX_BOSS = CreateTexture( ("res/sprites/boss/enm" + std::to_string(i) + ".png").c_str());
+	}
+}
 namespace LaserRender {
-	GLuint VBO, VAO, SHAD, TEX,U_LEN,U_HEAD, U_COLOR,SSBO;
+	GLuint VBO, VAO, SHAD, TEX,U_TEXW,U_LEN,U_HEAD, U_COLOR,SSBO,U_OFF;
 	GLfloat* PTR;
 
 	void prepareGLProgram() {
@@ -50,6 +56,7 @@ namespace LaserRender {
 
 		//================TEXTURE===================
 		LaserRender::TEX = CreateTexture("res/sprites/laser1.png");
+		BossRender::TEX_LIFE_BAR = CreateTexture("res/sprites/lifebar.png");
 		glUniform1i(glGetUniformLocation(LaserRender::SHAD, "colorTex0"), 0);
 		
 		//================UNIFORMS===================
@@ -57,6 +64,8 @@ namespace LaserRender {
 		U_HEAD = glGetUniformLocation(SHAD, "aH");
 		U_LEN = glGetUniformLocation(SHAD, "aL");
 		U_COLOR = glGetUniformLocation(SHAD, "aC");
+		U_TEXW= glGetUniformLocation(SHAD, "texW");
+		U_OFF= glGetUniformLocation(SHAD, "off");
 		//================UNBIND===================
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 		glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
@@ -86,7 +95,7 @@ namespace SpriteRender {
 		glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
 		//GLfloat MAX_VERTEX = 100 * 100 * 4;
-		glBufferData(GL_ARRAY_BUFFER, (MAX_BULLET*6+16) * sizeof(GLfloat), NULL, GL_DYNAMIC_DRAW);
+		glBufferData(GL_ARRAY_BUFFER, (MAX_BULLET*7+16) * sizeof(GLfloat), NULL, GL_DYNAMIC_DRAW);
 		glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(quadVertices), quadVertices);
 
 		//================VAO===================
@@ -113,6 +122,10 @@ namespace SpriteRender {
 		glVertexAttribIPointer(5, 1, GL_INT, sizeof(GLfloat), (void*)off);
 		glEnableVertexAttribArray(5);
 		glVertexAttribDivisor(5, 1);
+		off += MAX_BULLET * sizeof(GLfloat);
+		glVertexAttribIPointer(6, 1, GL_INT, sizeof(GLfloat), (void*)off);
+		glEnableVertexAttribArray(6);
+		glVertexAttribDivisor(6, 1);
 
 		//================UNIFORMS===================
 
@@ -134,6 +147,7 @@ namespace SpriteRender {
 
 	}
 }
+
 void rendInit() {
 	//================PREPARE===================
 	gladLoadGL();
@@ -237,4 +251,42 @@ void GLFWFrame() {
 #include <own/input.h>
 void GLFWInput() {
 	Input::update(window);
+}
+namespace RenderFunc {
+	void SetData(GLintptr off, const void* value, size_t count,
+		   GLenum format, GLenum type, bool clearMode) {
+		off*=sizeof(GLfloat);
+		GLsizeiptr size = count * (type == GL_FLOAT || type == GL_INT || type == GL_UNSIGNED_INT
+			? sizeof(GLuint) : 0);
+
+		if (!clearMode)
+			glBufferSubData(GL_ARRAY_BUFFER, off, size, value);
+		else
+			glClearBufferSubData(GL_ARRAY_BUFFER, format, off, size,
+								 format == GL_R32F ? GL_RED : GL_RED_INTEGER,
+								 type, value);
+	}
+	void SetX(float* v, size_t c, bool clear) {
+		SetData(16 + 0 * MAX_BULLET, v, c, GL_R32F, GL_FLOAT, clear);
+	}
+
+	void SetY(float* v, size_t c, bool clear) {
+		SetData(16 + 1 * MAX_BULLET, v, c, GL_R32F, GL_FLOAT, clear);
+	}
+
+	void SetDir(GLuint* v, size_t c, bool clear) {
+		SetData(16 + 2 * MAX_BULLET, v, c, GL_R32UI, GL_UNSIGNED_INT, clear);
+	}
+	void SetSprite(GLint* v, size_t c, bool clear) {
+		SetData(16 + 3 * MAX_BULLET, v, c, GL_R32I, GL_INT, clear);
+	}
+	void SetAlpha(float* v, size_t c, bool clear) {
+		SetData(16 + 4 * MAX_BULLET, v, c, GL_R32F, GL_FLOAT, clear);
+	}
+	void SetScale(float* v, size_t c, bool clear) {
+		SetData(16 + 5 * MAX_BULLET, v, c, GL_R32F, GL_FLOAT, clear);
+	}
+	void Draw(size_t count) {
+		glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, count);
+	}
 }
