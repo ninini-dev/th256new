@@ -15,6 +15,8 @@
 namespace Enemy {
 	float x[MAX_ENM] = {};
 	float y[MAX_ENM] = {};
+	float old_x[MAX_ENM] = {};
+	float old_y[MAX_ENM] = {};
 	float mv_t[MAX_ENM] = {};
 	float p0x[MAX_ENM] = {};
 	float p0y[MAX_ENM] = {};
@@ -73,7 +75,7 @@ namespace Enemy {
 		0.09375,0.0625,
 		0.09375,0.0625,
 		0.0625,0.0625,
-		0.0625,0.0625,
+		0.1,0.1,
 		0.0625,0.0625,
 		0.0625,0.0625,
 		.09375,.09375,
@@ -177,6 +179,8 @@ using namespace Enemy;
 void new_enemy(float px,float py, EnemyData data) {
 	x[count] = px;
 	y[count] = py;
+	old_x[count]=px;
+	old_y[count]=py;
 	p0x[count] = x[count];
 	p0y[count] = y[count];
 	mv[count] = 0;
@@ -198,6 +202,8 @@ void del_enm(uint16_t i) {
 	count--;
 	x[i] = x[count];
 	y[i] = y[count];
+	old_x[i]=x[i];
+	old_y[i]=y[i];
 	p0x[i] = p0x[count];
 	p0y[i] = p0y[count];
 	mv[i] = mv[count];
@@ -298,16 +304,95 @@ void enemyLoop() {
 			mv[i]++;
 			mv_t[i] -= 1;
 		}
-
+		old_x[i]=x[i];
+		old_y[i]=y[i];
 		x[i] = p0x[i] + calc_bez(mv_t[i], mv_path_x[mv[i]]);
 		y[i] = p0y[i] + calc_bez(mv_t[i], mv_path_y[mv[i]]);
 
-
+		const int MAX_FRAME=16;
 		if((sprite[i] & 0xFFFF)<13) {
-			if ((sprite[i] & 0xFFFF)<9)
-				sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 3) << 16);//index|offset
+			if ((sprite[i] & 0xFFFF)<9) {
+				//8 8 16
+				//offY/anim offX/frame sprite
+				int s0 = sprite[i] & 0xFFFF;          // 16 bits: sprite
+				int s1 = (sprite[i] >> 16) & 0xFF;    // 8 bits: frame
+				int s2 = (sprite[i] >> 24) & 0x7F;    // 7 bits: anim
+				int s3 = (sprite[i] >> 31) & 0x01;     // 1 bit: mirror
+				if(x[i]-old_x[i]<0) {
+					if (s3==1) { //looking left
+						if (s2==0) { //idle
+							s2=1;//start rotate anim
+							s1=0;
+						}else if (s2==1) {	//rotating
+							s1++;
+							if (s1>=MAX_FRAME) {
+								s2=2; //start moving anim
+								s1=0;
+							}
+						}else { //moving
+							s1++;
+							s1%=MAX_FRAME;
+						}
+					}else { //looking right
+						if (s2==0) { //idle
+							s2=1;//start rotate anim
+							s1=0;
+							s3=1; //mirror
+						}else if (s2==1) {	//rotating
+							s1--;
+							if (s1<=0) s2=0; //start idle anim
+						}else { //moving
+							s1=MAX_FRAME-1;
+							s2=1;//start rotating anim
+						}
+					}
+				}
+				else if (x[i]-old_x[i]>0) {
+					if (s3==0) { //looking right
+						if (s2==0) { //idle
+							s2=1;//start rotate anim
+							s1=0;
+						}else if (s2==1) {	//rotating
+							s1++;
+							if (s1>=MAX_FRAME) {
+								s2=2; //start moving anim
+								s1=0;
+							}
+						}else { //moving
+							s1++;
+							s1%=MAX_FRAME;
+						}
+					}else { //looking left
+						if (s2==0) { //idle
+							s2=1;//start rotate anim
+							s1=0;
+							s3=0; //mirror
+						}else if (s2==1) {	//rotating
+							s1--;
+							if (s1<=0) s2=0; //start idle anim
+						}else { //moving
+							s1=MAX_FRAME-1;
+							s2=1;//start rotating anim
+						}
+					}
+				}
+				else {
+					s3=0;
+					s1++;
+					s1%=MAX_FRAME;
+				}
+
+				sprite[i] =
+				(s0 & 0xFFFF) |
+				((s1 & 0xFF) << 16) |
+				((s2 & 0x7F) << 24) |
+				((s3 & 0x01) << 31);
+
+				//sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 3) << 16);//index|offset
+
+			}
 			else{
-				sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 7) << 16);//index|offset
+				sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 31) << 16);//index|offset
 				newVsP(x[i],y[i],sprite[i]);
 				}
 		}else {

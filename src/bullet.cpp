@@ -61,7 +61,7 @@ void new_etama(float px, float py,uint8_t pdir,BulletData data) {
 	dir[count] = pdir;
 	speed[count] = data.speed;
 	//sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 3) << 16);//index|offset
-	sprite[count] = (data.type & 0xFFFF) | (data.color << 16);
+	sprite[count] = (data.type & 0xFFFF) | (data.color*4 << 16);
 	count++;
 }
 void del_etama(uint16_t i) {

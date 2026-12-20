@@ -458,9 +458,7 @@ void hpBarLoop() {
      sizeof(terrible),  // cantidad de bytes
      terrible           // datos
     );
-	static size_t hp=1000,hpMax=1000;
-	hp--;
 	glDrawArrays(
-	GL_TRIANGLE_STRIP,0,(size_t)((float)hp/(float)hpMax*720+2 )
+	GL_TRIANGLE_STRIP,0,(size_t)((float)hp/(float)100*720+2 )
 	);
 }

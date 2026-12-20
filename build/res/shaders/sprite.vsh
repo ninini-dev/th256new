@@ -2,7 +2,6 @@
 layout (location = 0) in vec4 aQuadPos; 
 layout (location = 1) in float aX;     
 layout (location = 2) in float aY;
-//
 layout (location = 3) in uint aDeg;
 layout (location = 4) in int aSprite;
 layout (location = 5) in float aAlpha;
@@ -35,10 +34,12 @@ const float sinCosTable[320] =
 };
 
 void main() {
-    
-    
-    int spriteIndex = aSprite & 0xFFFF;
-    int spriteOffset = (aSprite >> 16) & 0xFFFF;
+
+
+    int spriteIndex = aSprite & 0xFFFF;          // Bits 0-15
+    int frame       = ((aSprite >> 16) & 0xFF)/4;    // Bits 16-23
+    int anim        = (aSprite >> 24) & 0x7F;    // Bits 24-30
+    int mirror      = (aSprite >> 31) & 0x01;    // Bit 31
     
     vec2 worldPos = aQuadPos.xy * uScale[spriteIndex];
     //TexCoord=vec2(0,0);
@@ -50,9 +51,12 @@ void main() {
     );
     
     worldPos = (rMat * (aScale+1.0)* worldPos) + vec2(aX, aY);
-    
-    TexCoord = uSprite[spriteIndex].xy + aQuadPos.zw * uSprite[spriteIndex].zw;
-    TexCoord.x += spriteOffset * uSprite[spriteIndex].z;
+    vec2 uvQuad=aQuadPos.zw;
+    if(mirror==1) uvQuad.x=1-uvQuad.x;
+
+    TexCoord = uSprite[spriteIndex].xy + uvQuad * uSprite[spriteIndex].zw;
+    TexCoord.x += frame * uSprite[spriteIndex].z;
+    TexCoord.y -= anim * uSprite[spriteIndex].w;
     
     Alpha = 1 - aAlpha;
     
