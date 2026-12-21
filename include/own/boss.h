@@ -8,3 +8,6 @@ namespace Boss {
     int* getHP();
     void killBoss();
 }
+struct SpellCard {
+    size_t hp,drop;
+};

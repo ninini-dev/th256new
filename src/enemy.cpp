@@ -122,8 +122,8 @@ namespace Enemy {
 	void rendFary() {
 		RenderFunc::SetX(x,count);
 		RenderFunc::SetY(y,count);
-		GLuint uzero=0;
-		RenderFunc::SetDir(&uzero,count,true);
+		float ufloat=0;
+		RenderFunc::SetDir(&ufloat,count,true);
 		RenderFunc::SetSprite(sprite,count);
 		GLfloat fzero=0;
 		RenderFunc::SetAlpha(&fzero,count,true);
@@ -132,10 +132,9 @@ namespace Enemy {
 	void rendYY() {
 		RenderFunc::SetX(yy_x,yy_count);
 		RenderFunc::SetY(yy_y,yy_count);
-		static GLuint udir = 0;
-		udir+=2;
-		if (udir>255)udir=0;
-		RenderFunc::SetDir(&udir,count,true);
+		static float fdir = 0;
+		fdir+=2*time_step;
+		RenderFunc::SetDir(&fdir,count,true);
 		RenderFunc::SetSprite(yy_sprite,count);
 		RenderFunc::Draw(yy_count);
 		for (size_t i = 0; i < yy_count; i++)
@@ -143,10 +142,9 @@ namespace Enemy {
 		RenderFunc::SetSprite(yy_sprite,yy_count);
 		RenderFunc::Draw(yy_count);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		static GLuint udir2 = 255;
-		udir2--;
-		if (udir2==0)udir2=255;
-		RenderFunc::SetDir(&udir2,yy_count,true);
+		static float fdir2 = 0;
+		fdir2-=time_step;
+		RenderFunc::SetDir(&fdir2,yy_count,true);
 		GLfloat sc=1;
 		RenderFunc::SetScale(&sc,yy_count,true);
 		RenderFunc::Draw(yy_count);
@@ -233,13 +231,13 @@ void enmSh(int i) {
 		{
 			for (size_t j = 0; j < data.amount; j++)
 			{
-				if (!data.bullet.isLaser) {
-					new_etama(x[i], y[i],
-						sh_r[i]
-						+ data.spreadBullet * j
-							+ data.spreadBurst * k,
-							data.bullet);
-				}
+				float ag=sh_r[i] + data.spreadBullet * (j-(float)(data.amount-1)/2.0)
+							+ data.spreadBurst * (k-(float)(data.bursts-1)/2.0);
+				if (data.aimed)
+					ag += atan2(pl_x - x[i], pl_y - y[i]);
+				if (!data.bullet.isLaser)
+					new_etama(x[i], y[i],ag,data.bullet);
+
 				else {
 					new_laser(x[i],y[i],data.bullet);
 				}
@@ -405,11 +403,13 @@ void enemyLoop() {
 
 		i++;
 	}
-	eid[count]=99;
-	x[count]=Boss::getX()[0];
-	y[count]=Boss::getY()[0];
-	if (Player::collide(x[count], y[count], 0.3f, Boss::getHP()[0])) {
-		Boss::killBoss();
+	if (Boss::getCount()!=0) {
+		eid[count]=99;
+		x[count]=Boss::getX()[0];
+		y[count]=Boss::getY()[0];
+		if (Player::collide(x[count], y[count], 0.3f, Boss::getHP()[0])) {
+			Boss::killBoss();
+		}
 	}
 
 	vsAnim();

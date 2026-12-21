@@ -16,7 +16,7 @@ namespace Player {
 	int b_count = 0;
 	float b_x[MAX_PL] = { 0 };
 	float b_y[MAX_PL] = { -0.9 };
-	GLuint bh_dir[MAX_PL] = {0};
+	float bh_dir[MAX_PL] = {0};
 	GLuint bh_lt[MAX_PL] = {};
 	uint8_t bh_tar[MAX_PL] = {};
 	uint8_t bh_eid[MAX_PL] = {};
@@ -28,15 +28,15 @@ namespace Player {
 	uint8_t bf_col_size[48*48] = {};
 
 	static const GLfloat u_sprite[128]{
-		0,0.25,0.25,0.0625,
-		0,0.25 + 0.0625,0.0625,0.0625,
+		2*0.0625,48.0/256.0,0.0625,0.25,
+		0.0625,0.25 + 0.0625*2,0.0625,0.0625,
 		0,0.8125,0.125,0.1875,
-		0.0625*4,0.25 + 0.0625*2,0.0625,0.0625,
+		0.0625*3,0.25 + 0.0625*2,0.0625,0.0625,
 
 	};
 	static const GLfloat u_scale[64]{
-		0.25,0.0625,
-		0.0625,0.0625,
+		0.0625,0.25,
+		0.0625,0.0625,//0.0625
 		0.125,0.1875,
 		0.0625,0.0625,
 
@@ -67,7 +67,7 @@ namespace Player {
 		if (b_count >= MAX_PL)return;
 		b_x[RESERVED] = px;
 		b_y[RESERVED] = py;
-		bh_dir[RESERVED] = 192;
+		bh_dir[RESERVED] = 0;
 		bh_lt[RESERVED] = 60;
 		bh_tar[RESERVED] = 0;
 		bh_eid[RESERVED] = 0;
@@ -141,10 +141,10 @@ float* getOrbPosition(int power, bool onFocus) {
 #define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
 
 void plShoot(bool &onFocus) {
-	static uint8_t rotate= 0;
+	static float rotate= 0;
 	static int frame = 8;
 	frame--;
-	rotate++;
+	rotate+=time_step;
 
 	static float orbPos[8] = {};
 	static float* orbTargetPos = getOrbPosition(activeOrbs, onFocus);
@@ -187,6 +187,7 @@ void playerLoop() {
 	memset(bf_col_size, 0, sizeof(bf_col_size));
 
 	static bool onFocus = false;
+	static float old_x=pl_x, old_y=pl_y;
 	plShoot(onFocus);
 
 	float speed = time_step * 2;
@@ -273,8 +274,55 @@ void playerLoop() {
 	}
 
 	//MOVEMENT
+	old_x = pl_x;
+	old_y = pl_y;
 	pl_x += (Input::down(GLFW_KEY_RIGHT) - Input::down(GLFW_KEY_LEFT)) * speed;
 	pl_y += (Input::down(GLFW_KEY_UP) - Input::down(GLFW_KEY_DOWN)) * speed;
+
+	int s1 = (sprite[0] >> 16) & 0xFF;    // 8 bits: frame
+	int s2 = (sprite[0] >> 24) & 0xFF;    // 7 bits: anim
+
+	const int MAX_FRAME=8*4;
+	{
+		if(pl_x-old_x<0) {
+			if (s2==0) {
+				s1=0;
+				s2=1;
+			}else if (s2==1) {
+				s1++;
+				if(s1>=MAX_FRAME)s1=4*4;
+			}else {
+				s1=0;
+				s2=1;
+			}
+		}else if (pl_x-old_x>0) {
+			if (s2==0) {
+				s1=0;
+				s2=2;
+			}else if (s2==2) {
+				s1++;
+				if(s1>=MAX_FRAME)s1=4*4;
+			}else {
+				s1=0;
+				s2=2;
+			}
+		}else {
+			if (s2==0) {
+				s1++;
+				s1%=MAX_FRAME;
+			}else {
+				if(s1>4*4)
+					s1=4*4;
+				s1--;
+				if (s1<0){
+					s1=0;
+					s2=0;
+				}
+			}
+		}
+	}
+	sprite[0] = (sprite[0] & 0xFFFF) | (s1 << 16) | (s2 << 24);
+
 	b_x[0] = pl_x;
 	b_y[0] = pl_y;
 

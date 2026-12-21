@@ -3,9 +3,10 @@
 #include <own/laser.h>
 struct ShooterData {
 	BulletData bullet;
-	uint8_t rate;
+	float rate;
 	uint16_t delay;
 	uint16_t amount, spreadBullet, bursts, spreadBurst;
+	bool aimed;
 };
 
 extern ShooterData sh_registry[256][4];

@@ -274,8 +274,8 @@ namespace RenderFunc {
 		SetData(16 + 1 * MAX_BULLET, v, c, GL_R32F, GL_FLOAT, clear);
 	}
 
-	void SetDir(GLuint* v, size_t c, bool clear) {
-		SetData(16 + 2 * MAX_BULLET, v, c, GL_R32UI, GL_UNSIGNED_INT, clear);
+	void SetDir(float* v, size_t c, bool clear) {
+		SetData(16 + 2 * MAX_BULLET, v, c, GL_R32F, GL_FLOAT, clear);
 	}
 	void SetSprite(GLint* v, size_t c, bool clear) {
 		SetData(16 + 3 * MAX_BULLET, v, c, GL_R32I, GL_INT, clear);

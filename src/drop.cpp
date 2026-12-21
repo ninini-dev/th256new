@@ -11,7 +11,7 @@ namespace Drop {
 
 	float x[MAX_DROP] = {};
 	float y[MAX_DROP] = {};
-	GLuint d[MAX_DROP] = {};
+	float d[MAX_DROP] = {};
 	float g[MAX_DROP] = {};
 	int s[MAX_DROP] = {0};
 	bool c[MAX_DROP] = {};
@@ -123,10 +123,10 @@ void dropLoop() {
 			}
 			if (g[i] > -2) {
 				g[i] -= time_step * 1.5;
-				if (d[i] < 255)
-					d[i] += 9;
+				if (d[i] < 2*N_PI)
+					d[i] += time_step*20;
 				else
-					d[i] = 255;
+					d[i] = 2*N_PI;
 			}
 		}
 		else

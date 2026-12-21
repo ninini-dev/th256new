@@ -6,6 +6,7 @@
 #define MAX_LASER_LENGTH 100
 #define MAX_ENM 64
 #define MAX_DROP 1024
+#define N_PI 3.1415926535
 
 namespace LaserRender {
 	extern GLuint VBO, VAO, SHAD, TEX, U_LEN, U_HEAD, U_COLOR,U_TEXW,SSBO,U_OFF;
@@ -21,7 +22,7 @@ namespace BossRender {
 namespace RenderFunc {
 	void SetX(float* value,size_t count, bool clearMode=false);
 	void SetY(float* value,size_t count, bool clearMode=false);
-	void SetDir(GLuint* value,size_t count, bool clearMode=false);
+	void SetDir(float* value,size_t count, bool clearMode=false);
 	void SetSprite(int* value,size_t count, bool clearMode=false);
 	void SetAlpha(float* value,size_t count, bool clearMode=false);
 	void SetScale(float* value,size_t count, bool clearMode=false);

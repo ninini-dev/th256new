@@ -1,3 +1,4 @@
+#include <numbers>
 #include <own/bullet.h>
 #include <own/glindex.h>
 #include <GLFW/glfw3.h>
@@ -6,7 +7,9 @@ namespace Bullet {
 	float x[MAX_BULLET] = {};
 	float y[MAX_BULLET] = {};
 	float speed[MAX_BULLET] = {};
-	GLuint dir[MAX_BULLET] = {};
+	//GLuint dir[MAX_BULLET] = {};
+	float f_dir[MAX_BULLET] = {};
+	float rate[MAX_BULLET] = {};
 	int sprite[MAX_BULLET] = {};
 	uint16_t count;
 
@@ -32,6 +35,20 @@ namespace Bullet {
 	static const GLfloat u_scale[64] {
 		0.0625	,0.0625,
 		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
+		0.0625	,0.0625,
 	};
 
 	void render() {
@@ -40,7 +57,7 @@ namespace Bullet {
 		glBindTexture(GL_TEXTURE_2D, SpriteRender::TEX_ETAMA);
 		RenderFunc::SetX(x,count);
 		RenderFunc::SetY(y,count);
-		RenderFunc::SetDir(dir,count);
+		RenderFunc::SetDir(f_dir,count);
 		RenderFunc::SetSprite(sprite,count);
 		float fzero=0;
 		RenderFunc::SetAlpha(&fzero,count,true);
@@ -54,11 +71,13 @@ namespace Bullet {
 #include <iostream>
 using namespace Bullet;
 
-void new_etama(float px, float py,uint8_t pdir,BulletData data) {
+void new_etama(float px, float py,float pdir,BulletData data) {
 	if (count >= MAX_BULLET) return;
 	x[count] = px;
 	y[count] = py;
-	dir[count] = pdir;
+	f_dir[count]=pdir;
+	//dir[count] = pdir;
+	rate[count]=data.rate;
 	speed[count] = data.speed;
 	//sprite[i] = (sprite[i] & 0xFFFF) | ((((sprite[i] >> 16) + 1) & 3) << 16);//index|offset
 	sprite[count] = (data.type & 0xFFFF) | (data.color*4 << 16);
@@ -68,15 +87,22 @@ void del_etama(uint16_t i) {
 	count--;
 	x[i] = x[count];
 	y[i] = y[count];
-	dir[i] = dir[count];
+	f_dir[i]=f_dir[count];
+	//dir[i] = dir[count];
 	speed[i] = speed[count];
 	sprite[i] = sprite[count];
+	rate[i]=rate[count];
 }
 void bulletLoop() {
 	for (size_t i = 0; i < count; )
 	{
-		y[i] +=n_cos(dir[i])*speed[i]*time_step;
-		x[i] += n_sin(dir[i]) * speed[i] * time_step;
+		//y[i] +=n_cos(dir[i])*speed[i]*time_step;
+		//x[i] += n_sin(dir[i]) * speed[i] * time_step;
+		//dir[i]+=rate[i];
+		//dir[i]%=256;
+		y[i] +=std::cos(f_dir[i])*speed[i]*time_step;
+		x[i] +=std::sin(f_dir[i])*speed[i]*time_step;
+		f_dir[i]+=rate[i]*time_step;
 
 		if (x[i] > 1 || y[i] > 1 || x[i] < -1 || y[i] < -1) {
 			del_etama(i);
