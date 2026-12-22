@@ -211,36 +211,30 @@ void playerLoop() {
 					Enemy::getPos(tx, ty, bh_tar[i]);
 					tx -= b_x[i];
 					ty -= b_y[i];
-					int targetDir = atan8(
-						(int32_t)(tx * 10000),
-						(int32_t)(-ty * 10000)
-					);
+					float targetDir = atan2f(tx, ty);
 
+					float diff = targetDir - bh_dir[i];
 
-					int diff = (int)targetDir - (int)bh_dir[i];
+					// Normalizar diff al intervalo [-PI, PI]
+					while (diff > N_PI)
+						diff -= 2.0f * N_PI;
+					while (diff < -N_PI)
+						diff += 2.0f * N_PI;
 
-					if (diff > 127)  diff -= 256;
-					if (diff < -128) diff += 256;
+					float turn = fabsf(diff);
 
-					int turn = abs(diff);
-
-					if (turn >= 32)
+					if (turn >= N_PI / 4.0f)
 					{
 						float slower = bh_s[i] - 0.025f;
 						bh_s[i] = 0.5f > slower ? 0.5f : slower;
 					}
-					else if (turn < 11)
+					else if (turn < N_PI / 12.0f)
 					{
 						float faster = bh_s[i] + 0.025f;
 						bh_s[i] = 2.0f < faster ? 2.0f : faster;
 					}
 
-					targetDir = bh_dir[i] + roundf((float)diff * 0.08);
-
-					if (targetDir >= 256)targetDir -= 256;
-					if (targetDir < 0)targetDir += 256;
-
-					bh_dir[i] = targetDir;
+					bh_dir[i] += diff * 0.08f;
 				}
 			}
 			else {
@@ -248,8 +242,8 @@ void playerLoop() {
 			}
 
 			//movement
-			b_x[i] += n_cos(bh_dir[i]) * bh_s[i] * time_step;
-			b_y[i] += n_sin(bh_dir[i]) * -bh_s[i] * time_step;
+			b_x[i] += std::sin(bh_dir[i]) * bh_s[i] * time_step;
+			b_y[i] += std::cos(bh_dir[i]) * bh_s[i] * time_step;
 		}
 		else {
 			b_y[i] += 2 * time_step;
