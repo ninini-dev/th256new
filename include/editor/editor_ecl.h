@@ -2,6 +2,7 @@
 
 #include <editor/editor.h>
 #include <editor/editor_file.h>
+#include <editor/editor_bez.h>
 #include <own/ecl.h>
 
 #include <imgui.h>
@@ -11,6 +12,8 @@
 #include <string>
 using namespace Editor;
 void ECLGUI() {
+    if (!Editor::showEnemy)
+        return;
 
     if (!ImGui::Begin("ECL Editor")) {
         ImGui::End();
@@ -54,6 +57,8 @@ void ECLGUI() {
 
         ECL& cmd = ecl_commands[ecl_selected];
 
+        BezierGUI(cmd.paths);
+
         ImGui::Text("Command %d", ecl_selected);
         ImGui::Separator();
 
@@ -67,11 +72,11 @@ void ECLGUI() {
         ImGui::Separator();
 
         if (ImGui::Button("Spawn Enemy")) {
-            new_enemy(0, 0, data);
+            new_enemy(0, 0, data,cmd.paths);
         }
 
         if (ImGui::IsKeyPressed(ImGuiKey_E)) {
-            new_enemy(0, 0, data);
+            new_enemy(0, 0, data,cmd.paths);
         }
         if (ImGui::IsKeyPressed(ImGuiKey_R)) {
             ECLLoad();

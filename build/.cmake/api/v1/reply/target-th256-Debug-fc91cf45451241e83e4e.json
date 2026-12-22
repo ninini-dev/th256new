@@ -623,15 +623,6 @@
 			[
 				1
 			],
-			"path" : "include/editor/editor_enemy.h",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 1,
-			"backtraces" : 
-			[
-				1
-			],
 			"path" : "include/editor/editor_sh.h",
 			"sourceGroupIndex" : 1
 		},
@@ -669,6 +660,15 @@
 				1
 			],
 			"path" : "include/own/boss.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"backtraces" : 
+			[
+				1
+			],
+			"path" : "include/editor/editor_file_sh.h",
 			"sourceGroupIndex" : 1
 		}
 	],

@@ -44,7 +44,7 @@ void ECLLoop() {
                 else
                     pos=e.cmd->spawn[getRandomSize(e.cmd->spawn.size())];
 
-                new_enemy(pos.x,pos.y,e.cmd->enemy);
+                new_enemy(pos.x,pos.y,e.cmd->enemy,e.cmd->paths);
             }
             e.t=0;
             e.count++;

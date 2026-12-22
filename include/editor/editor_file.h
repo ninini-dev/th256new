@@ -65,6 +65,20 @@ bool saveECL(const std::string& path) {
             writeValue(f, p.x);
             writeValue(f, p.y);
         }
+        // Paths vector
+        uint32_t pathCount = static_cast<uint32_t>(e.paths.size());
+        if (e.paths.size() > UINT32_MAX) return false;
+
+        writeValue(f, pathCount);
+
+        for (const MovePath& path : e.paths) {
+            for (int i = 0; i < 3; i++) {
+                writeValue(f, path.x[i]);
+                writeValue(f, path.y[i]);
+            }
+
+            writeValue(f, path.t);
+        }
     }
 
     return static_cast<bool>(f);
@@ -132,6 +146,25 @@ bool loadECL(const std::string& path) {
         for (auto& p : e.spawn) {
             if (!readValue(f, p.x) ||
                 !readValue(f, p.y))
+                return false;
+        }
+
+        // Paths vector
+        uint32_t pathCount;
+
+        if (!readValue(f, pathCount) || pathCount > 100000)
+            return false;
+
+        e.paths.resize(pathCount);
+
+        for (MovePath& path : e.paths) {
+            for (int i = 0; i < 3; i++) {
+                if (!readValue(f, path.x[i]) ||
+                    !readValue(f, path.y[i]))
+                    return false;
+            }
+
+            if (!readValue(f, path.t))
                 return false;
         }
 

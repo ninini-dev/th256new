@@ -2,11 +2,16 @@
 #define ENM_COL_TILES 48
 #define MAX_COL_PER_CELL 32
 #include <vector>
+#include <random>
 
 struct EnemyData {
 	size_t hp;
 	size_t sprite;
 	size_t drop;
+};
+
+struct MovePath{
+	float x[3], y[3], t;
 };
 
 namespace Enemy {
@@ -17,11 +22,7 @@ namespace Enemy {
 	extern void findNearest(float x, float y, uint8_t& bh_tar, uint8_t& bh_eid);
 	extern void getPos(float& rx, float& ry, int i);
 
-	extern float mv_path_x[64][3];
-	extern float mv_path_y[64][3];
-	extern float mv_path_t[64];
-
 	void clear();
 } 
-void new_enemy(float px, float py, EnemyData data);
+void new_enemy(float px, float py, EnemyData data,std::vector<MovePath>& mv_input);
 void enemyLoop();

@@ -13,6 +13,7 @@ struct ECL {
 
     bool spawnMode = false;
     std::vector<glm::vec2> spawn;
+    std::vector<MovePath> paths;
 };
 #include <vector>
 extern std::vector<ECL> ecl_commands;

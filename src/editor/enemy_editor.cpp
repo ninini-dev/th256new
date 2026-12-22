@@ -1,6 +1,5 @@
-#include <editor/editor_bez.h>
+
 #include <editor/editor_drop.h>
-#include <editor/editor_enemy.h>
 #include <editor/editor_sh.h>
 #include <editor/editor_ecl.h>
 #include <own/player.h>
@@ -15,18 +14,6 @@ namespace Editor {
     bool showEnemy = false;
 }
 
-// Coordenadas normalizadas del juego (-1 a 1)
-float Enemy::mv_path_x[64][3] = {
--0.2, 0.2, 0.5,
--0.2, 0.2, 0.5,
--0.2, 0.2, 0.5,
-};
-float Enemy::mv_path_y[64][3] = {
-0.5, 0.5, 0,
-0.5, 0.5, 0,
-0.5, 0.5, 0,
-};
-float Enemy::mv_path_t[64] = {1,.2,1};
 using namespace Enemy;
 
 #include <editor/editor_ecl.h>
@@ -62,8 +49,7 @@ void ImGuiLoop() {
         ImGui::EndPopup();
     }
 
-    EnemyGUI();
-    BezierGUI();
+    //BezierGUI();
     DropGUI();
     ShooterGUI();
     WIPGUI();

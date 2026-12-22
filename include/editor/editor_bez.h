@@ -4,36 +4,45 @@
 #include "enemy.h"
 using namespace Enemy;
 
-int mv_path_init=0, mv_path_length=3,mv_path_cur=0;
+int mv_path_init=0,mv_path_cur=0;
 int mv_path_anim = mv_path_init;
-
 ImVec2 stPos = { 0,0 }, prevStPos = {0,0};
 
-// Juego -> pantalla (p�xeles)
-ImVec2 toGUICoord(float x, float y, ImVec2 display_size) {
+// Juego -> pantalla
+ImVec2 toGUICoord(float x, float y, ImVec2 display_pos, ImVec2 display_size) {
     return ImVec2(
-        (x + 1.0f) * 0.5f * display_size.x,
-        (1.0f - y) * 0.5f * display_size.y
+        display_pos.x + (x + 1.0f) * 0.5f * display_size.x,
+        display_pos.y + (1.0f - y) * 0.5f * display_size.y
     );
 }
 
-// Pantalla (p�xeles) -> juego
-void toGameCoord(float& x, float& y, ImVec2 v, ImVec2 display_size) {
-    x = 2.0f * v.x / display_size.x - 1.0f;
-    y = 1.0f - 2.0f * v.y / display_size.y;
+// Pantalla -> juego
+void toGameCoord(float& x, float& y, ImVec2 v,
+                 ImVec2 display_pos, ImVec2 display_size) {
+    x = 2.0f * (v.x - display_pos.x) / display_size.x - 1.0f;
+    y = 1.0f - 2.0f * (v.y - display_pos.y) / display_size.y;
 }
 
+#include <iostream>
+void BezierGUI(std::vector<MovePath>& mv_paths) {
 
-void BezierGUI() {
     if (!Editor::showBezier)
         return;
 
-    ImDrawList* draw_list = ImGui::GetBackgroundDrawList();
+    if (ImGui::IsKeyPressed(ImGuiKey_KeypadAdd))mv_paths.push_back({0,0,0,0,0,0,1});
+    if (ImGui::IsKeyPressed(ImGuiKey_KeypadSubtract)&&mv_paths.size()>0)mv_paths.pop_back();
 
-    ImGuiIO& io = ImGui::GetIO();
+    if (mv_paths.empty())
+        return;
 
-    ImVec2 ds = io.DisplaySize;
-    ImVec2 mouse_pos = io.MousePos;
+    ImGuiViewport* viewport = ImGui::GetMainViewport();
+
+    ImDrawList* draw_list = ImGui::GetBackgroundDrawList(viewport);
+
+    ImVec2 dp = ImVec2(viewport->Pos.x + 100, viewport->Pos.y + 100);
+    ImVec2 ds = ImVec2(800, 800);
+
+    ImVec2 mouse_pos = ImGui::GetIO().MousePos;
 
     static int active_point = -1;
 
@@ -47,7 +56,7 @@ void BezierGUI() {
         mv_path_init,
         std::min(
             mv_path_cur,
-            mv_path_init+mv_path_length-1)
+            mv_path_init+(int)mv_paths.size()-1)
     );
 
     // Convertir los puntos del juego a pantalla
@@ -56,17 +65,17 @@ void BezierGUI() {
     ImVec2 p0 = stPos;
 
     for (int i = mv_path_init; i < mv_path_cur; i++) {
-        p0.x += mv_path_x[i][2];
-        p0.y += mv_path_y[i][2];
+        p0.x += mv_paths[i].x[2];
+        p0.y += mv_paths[i].y[2];
     }
 
-    gui_pts[0] = toGUICoord(p0.x, p0.y, ds);
+    gui_pts[0] = toGUICoord(p0.x, p0.y,dp, ds);
 
     for (int i = 1; i < 4; i++) {
         gui_pts[i] = toGUICoord(
-            p0.x + mv_path_x[mv_path_cur][i - 1],
-            p0.y + mv_path_y[mv_path_cur][i - 1],
-            ds
+            p0.x +  mv_paths[mv_path_cur].x[i - 1],
+            p0.y +  mv_paths[mv_path_cur].y[i - 1],
+            dp,ds
         );
     }
 
@@ -90,40 +99,40 @@ void BezierGUI() {
             float x = p0.x;
             float y = p0.y;
 
-            toGameCoord(x, y, mouse_pos, ds);
+            toGameCoord(x, y, mouse_pos, dp, ds);
 
-            mv_path_x[mv_path_cur][active_point - 1] = x - p0.x;
-            mv_path_y[mv_path_cur][active_point - 1] = y - p0.y;
+            mv_paths[mv_path_cur].x[active_point - 1] = x - p0.x;
+            mv_paths[mv_path_cur].y[active_point - 1] = y - p0.y;
 
             if (ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) {
                 if (active_point == 1&&mv_path_cur!=mv_path_init) {
-                    mv_path_x[mv_path_cur - 1][1] =
-                        mv_path_x[mv_path_cur - 1][2]
+                    mv_paths[mv_path_cur - 1].x[1] =
+                        mv_paths[mv_path_cur - 1].x[2]
                         - x + p0.x;
-                    mv_path_y[mv_path_cur - 1][1] =
-                        mv_path_y[mv_path_cur - 1][2]
+                    mv_paths[mv_path_cur - 1].y[1] =
+                        mv_paths[mv_path_cur - 1].y[2]
                         - y + p0.y;
-                }else if (active_point == 2 && mv_path_cur != mv_path_init+mv_path_length) {
-                    mv_path_x[mv_path_cur + 1][0] =
-                        mv_path_x[mv_path_cur][2] - x + p0.x;
+                }else if (active_point == 2 && mv_path_cur < mv_path_init+mv_paths.size()-1) {
+                    mv_paths[mv_path_cur + 1].x[0] =
+                        mv_paths[mv_path_cur].x[2] - x + p0.x;
 
-                    mv_path_y[mv_path_cur + 1][0] =
-                        mv_path_y[mv_path_cur][2] - y + p0.y;
+                    mv_paths[mv_path_cur + 1].y[0] =
+                        mv_paths[mv_path_cur].y[2] - y + p0.y;
                 }
             }
         }
         else {
             ImVec2 old_p0 = p0;
 
-            toGameCoord(p0.x, p0.y, mouse_pos, ds);
+            toGameCoord(p0.x, p0.y, mouse_pos,dp, ds);
 
             float dx = p0.x - old_p0.x;
             float dy = p0.y - old_p0.y;
 
             if (!ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) {
                 for (int i = 0; i < 3; i++) {
-                    mv_path_x[mv_path_cur][i] -= dx;
-                    mv_path_y[mv_path_cur][i] -= dy;
+                    mv_paths[mv_path_cur].x[i] -= dx;
+                    mv_paths[mv_path_cur].y[i] -= dy;
                 }
             }
 
@@ -131,8 +140,8 @@ void BezierGUI() {
                 stPos = p0;
             }
             else {
-                mv_path_x[mv_path_cur - 1][2] += dx;
-                mv_path_y[mv_path_cur - 1][2] += dy;
+                mv_paths[mv_path_cur - 1].x[2] += dx;
+                mv_paths[mv_path_cur - 1].y[2] += dy;
             }
         }
     }
@@ -142,15 +151,15 @@ void BezierGUI() {
     }
 
     prevStPos = stPos;
-    for (size_t i = mv_path_init; i < mv_path_length; i++)
+    for (size_t i = mv_path_init; i < mv_paths.size(); i++)
     {
-        gui_pts[0] = toGUICoord(prevStPos.x, prevStPos.y, ds);
+        gui_pts[0] = toGUICoord(prevStPos.x, prevStPos.y, dp,ds);
         for (size_t j = 1; j < 4; j++)
         {
             gui_pts[j] = toGUICoord(
-                mv_path_x[i][j-1] + prevStPos.x,
-                mv_path_y[i][j-1] + prevStPos.y,
-                ds
+                mv_paths[i].x[j-1] + prevStPos.x,
+                mv_paths[i].y[j-1] + prevStPos.y,
+                dp, ds
             );
         }
 
@@ -191,18 +200,18 @@ void BezierGUI() {
             4.0f
         );
         prevStPos = ImVec2(
-            prevStPos.x + mv_path_x[i][2],
-            prevStPos.y + mv_path_y[i][2]
+            prevStPos.x + mv_paths[i].x[2],
+            prevStPos.y + mv_paths[i].y[2]
         );
     }
 
     static float editor_time = 0;
-    editor_time += 1.0 / 60.0/mv_path_t[mv_path_anim];
+    editor_time += 1.0 / 60.0/mv_paths[mv_path_anim].t;
 
     if (editor_time > 1) {
         editor_time -= 1;
         mv_path_anim++;
-        if (mv_path_anim == mv_path_init + mv_path_length)
+        if (mv_path_anim == mv_path_init + mv_paths.size())
             mv_path_anim = mv_path_init;
     }
 
@@ -211,23 +220,8 @@ void BezierGUI() {
     for (size_t i = mv_path_init; i < mv_path_anim; i++)
     {
         prevStPos = ImVec2(
-            prevStPos.x + mv_path_x[i][2],
-            prevStPos.y + mv_path_y[i][2]
+            prevStPos.x + mv_paths[i].x[2],
+            prevStPos.y + mv_paths[i].y[2]
         );
     }
-    /*
-    float arrX[4] = {
-        prevStPos.x,
-        prevStPos.x + mv_path_x[mv_path_anim][0],
-        prevStPos.x + mv_path_x[mv_path_anim][1],
-        prevStPos.x + mv_path_x[mv_path_anim][2],
-    };
-    Enemy::test_x = calc_bez(editor_time, arrX);
-    float arrY[4] = {
-        prevStPos.y,
-        prevStPos.y + mv_path_y[mv_path_anim][0],
-        prevStPos.y + mv_path_y[mv_path_anim][1],
-        prevStPos.y + mv_path_y[mv_path_anim][2],
-    };
-    Enemy::test_y = calc_bez(editor_time, arrY);*/
 }

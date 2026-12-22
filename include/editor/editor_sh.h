@@ -1,6 +1,6 @@
 #include <editor/editor.h>
 #include <own/shooter.h>
-
+#include <editor_file_sh.h>
 void ShooterGUI() {
     if (!Editor::showShooter)
         return;
@@ -10,6 +10,12 @@ void ShooterGUI() {
         ImGui::End();
         return;
     }
+    if (ImGui::Button("Save SH"))
+        saveShooters("res/sh/stage1.sh");
+
+    ImGui::SameLine();
+    if (ImGui::Button("Load SH"))
+        loadShooters("res/sh/stage1.sh");
 
     static int shooterIndex = 0;
     static int difficulty = 0;
@@ -28,7 +34,7 @@ void ShooterGUI() {
     ImGui::Combo("Difficulty", &difficulty,
         difficulties, IM_ARRAYSIZE(difficulties));
 
-    ShooterData& sh = sh_registry[difficulty][shooterIndex];
+    ShooterData& sh = sh_registry[shooterIndex][difficulty];
 
     ImGui::Separator();
 

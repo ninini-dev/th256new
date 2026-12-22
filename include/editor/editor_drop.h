@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <editor/editor.h>
 #include <own/drop.h>
 void DropGUI()

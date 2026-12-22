@@ -395,10 +395,12 @@ namespace Boss {
 		getRandomDirection(tx,ty);
 		tx*=.5f;
 		ty*=.5f;
+		if (tx+x<-1.0||tx+x>1.0)tx*=-1;
+		if (ty+y<0||ty+y>1.0)ty*=-1;
 		tx+=x;
 		ty+=y;
-		tx=std::clamp(tx,-1.0f,1.0f);
-		ty=std::clamp(tx,0.0f,1.0f);
+		//tx=std::clamp(tx,-1.0f,1.0f);
+	//	ty=std::clamp(tx,0.0f,1.0f);
 	}
 	void move() {
 		t+=time_step;

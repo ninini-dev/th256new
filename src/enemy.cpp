@@ -12,6 +12,7 @@
 #include "boss.h"
 #include "vec2.hpp"
 
+#include <iostream>
 namespace Enemy {
 	float x[MAX_ENM] = {};
 	float y[MAX_ENM] = {};
@@ -20,7 +21,7 @@ namespace Enemy {
 	float mv_t[MAX_ENM] = {};
 	float p0x[MAX_ENM] = {};
 	float p0y[MAX_ENM] = {};
-	int mv[MAX_ENM] = {};
+	MovePath* mv[MAX_ENM] = {};
 	int mv_left[MAX_ENM] = {};
 	int hp[MAX_ENM] = {};
 	int sprite[MAX_ENM] = {};
@@ -174,15 +175,16 @@ namespace Enemy {
 }
 }
 using namespace Enemy;
-void new_enemy(float px,float py, EnemyData data) {
+
+void new_enemy(float px,float py, EnemyData data, std::vector<MovePath>& mv_input) {
 	x[count] = px;
 	y[count] = py;
 	old_x[count]=px;
 	old_y[count]=py;
 	p0x[count] = x[count];
 	p0y[count] = y[count];
-	mv[count] = 0;
-	mv_left[count] = 2;
+	mv[count] = mv_input.data();
+	mv_left[count] = mv_input.size();
 	mv_t[count] = 0;
 	hp[count] = data.hp;
 	eid[count]=next_eid++;
@@ -193,7 +195,7 @@ void new_enemy(float px,float py, EnemyData data) {
 	sprite[count] = data.sprite;
 	if (next_eid == 0) next_eid = 1;
 	count++;
-	
+
 }
 
 void del_enm(uint16_t i) {
@@ -216,7 +218,6 @@ void del_enm(uint16_t i) {
 	sh_t[i] = sh_t[count];
 	sh_r[i] = sh_r[count];
 }
-#include <iostream>
 void kill_enm(uint16_t i) {
 	drop_items(drop[i], x[i], y[i]);
 	del_enm(i);
@@ -280,32 +281,38 @@ void vsAnim() {
 #include <own/nmath.h>
 void enemyLoop() {
 	yy_count=0;
+
 	for (size_t i = 0; i < count; )
-	{	
+	{
 		if (Player::collide(x[i], y[i], 0.3f, hp[i])) {
 			kill_enm(i);
 			continue;
 		}
 		//movement
 
-		mv_t[i] += time_step / mv_path_t[mv[i]];
+		if (mv_left[i] == 0) {
+			del_enm(i);
+			continue;
+		}
+
+		mv_t[i] += time_step / mv[i]->t;
 		if (mv_t[i]>=1) {
 			mv_left[i]--;
-
-			if (mv_left[i] < 0) {
+			//movement
+			if (mv_left[i] == 0) {
 				del_enm(i);
 				continue;
 			}
 
-			p0x[i] += mv_path_x[mv[i]][2];
-			p0y[i] += mv_path_y[mv[i]][2];
+			p0x[i] += mv[i]->x[2];
+			p0y[i] += mv[i]->y[2];
 			mv[i]++;
 			mv_t[i] -= 1;
 		}
 		old_x[i]=x[i];
 		old_y[i]=y[i];
-		x[i] = p0x[i] + calc_bez(mv_t[i], mv_path_x[mv[i]]);
-		y[i] = p0y[i] + calc_bez(mv_t[i], mv_path_y[mv[i]]);
+		x[i] = p0x[i] + calc_bez(mv_t[i], mv[i]->x);
+		y[i] = p0y[i] + calc_bez(mv_t[i], mv[i]->y);
 
 		const int MAX_FRAME=16;
 		if((sprite[i] & 0xFFFF)<13) {
@@ -411,7 +418,6 @@ void enemyLoop() {
 			Boss::killBoss();
 		}
 	}
-
 	vsAnim();
 	Enemy::render();
 }

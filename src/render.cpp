@@ -152,7 +152,7 @@ void rendInit() {
 	//================PREPARE===================
 	gladLoadGL();
 
-	glViewport(0, 0, 800, 800);
+	glViewport(100, 100, 800, 800);
 
 	SetUpStbiForTextures();
 
@@ -188,7 +188,7 @@ void GLFWStart() {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 4);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-	window = glfwCreateWindow(800, 800, "Game", NULL, NULL);
+	window = glfwCreateWindow(1000, 1000, "Game", NULL, NULL);
 		
 	glfwMakeContextCurrent(window);
 
@@ -216,9 +216,21 @@ void EditorFrame() {
 }
 
 void GLFrame() {
-
-	glClearColor(.07f, .17f, .13f, 1);
+	// Fondo exterior negro
+	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT);
+
+	// Área de juego verde (800x800)
+	glEnable(GL_SCISSOR_TEST);
+	glScissor(100, 100, 800, 800);
+
+	glClearColor(0.07f, 0.17f, 0.13f, 1.0f);
+	glClear(GL_COLOR_BUFFER_BIT);
+
+	glDisable(GL_SCISSOR_TEST);
+
+	// Viewport del juego
+	glViewport(100, 100, 800, 800);
 
 	EditorFrame();
 }
