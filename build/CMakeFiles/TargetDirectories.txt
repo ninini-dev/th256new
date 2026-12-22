@@ -1,3 +1,0 @@
-C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/th256.dir
-C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/edit_cache.dir
-C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/rebuild_cache.dir
