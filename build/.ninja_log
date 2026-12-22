@@ -1,8 +1,8 @@
 # ninja log v7
-3	41	8196488971578217	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b
+23	99	8196811312098450	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b
 42	1003	8195928669367119	CMakeFiles/th256.dir/src/bullet.cpp.obj	4ae132b71e39c765
-52	300	8196389201061765	build.ninja	4d6c53f875cf61bb
-52	300	8196389201061765	C:/Users/W10/Desktop/DEV/th256-master/build/cmake_install.cmake	4d6c53f875cf61bb
+52	300	8196817290081438	build.ninja	4d6c53f875cf61bb
+52	300	8196817290001032	C:/Users/W10/Desktop/DEV/th256-master/build/cmake_install.cmake	4d6c53f875cf61bb
 94	735	8189595077011673	CMakeFiles/th256.dir/src/imgui/imgui_demo.cpp.obj	5008752fe8fd0b30
 711	1340	8189595083173538	CMakeFiles/th256.dir/src/imgui/imgui_impl_opengl3.cpp.obj	28e3e9f47342d432
 82	710	8189595076886398	CMakeFiles/th256.dir/src/glad.c.obj	10358a0e357c014b
@@ -22,20 +22,11 @@
 59	2548	8196396665681005	CMakeFiles/th256.dir/src/main.cpp.obj	6bdbfa09920854d4
 913	3258	8189595085199322	CMakeFiles/th256.dir/src/imgui/imgui_widgets.cpp.obj	f1815228f83fc96f
 59	1209	8195212064167674	CMakeFiles/th256.dir/src/drop.cpp.obj	e3ba76ad576a64dd
-44	1217	8196488971988110	CMakeFiles/th256.dir/src/player.cpp.obj	d09fc9e08612eb4f
-1218	1397	8196488983721322	th256.exe	a5b858142d309c9a
+42	1121	8196490125189927	CMakeFiles/th256.dir/src/player.cpp.obj	d09fc9e08612eb4f
+1122	1299	8196490135988378	th256.exe	a5b858142d309c9a
 45	1473	8196396665545727	CMakeFiles/th256.dir/src/ecl.cpp.obj	14600202963c3fce
 61	140	8195906177993826	CMakeFiles/th256.dir/src/shooter.cpp.obj	33d3f8c9a3da41dc
 158	2459	8195208155648647	CMakeFiles/th256.dir/src/laser.cpp.obj	8c0bf411ad547551
 186	2441	8195208155929258	CMakeFiles/th256.dir/src/score.cpp.obj	bc27f24ce7a2f99e
 42	2115	8196403872573662	CMakeFiles/th256.dir/src/boss.cpp.obj	68675de4bc7a6b17
-5	43	8196489044221563	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b
-46	1186	8196489044628272	CMakeFiles/th256.dir/src/player.cpp.obj	d09fc9e08612eb4f
-1187	1382	8196489056035930	th256.exe	a5b858142d309c9a
-3	42	8196490013289676	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b
-44	1223	8196490013699790	CMakeFiles/th256.dir/src/player.cpp.obj	d09fc9e08612eb4f
-1223	1445	8196490025492149	th256.exe	a5b858142d309c9a
-3	39	8196490124797365	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b
-42	1121	8196490125189927	CMakeFiles/th256.dir/src/player.cpp.obj	d09fc9e08612eb4f
-1122	1299	8196490135988378	th256.exe	a5b858142d309c9a
-3	41	8196490400808212	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b
+4	41	8196818717942485	C:/Users/W10/Desktop/DEV/th256-master/build/CMakeFiles/cmake.verify_globs	6606173531ec1e5b

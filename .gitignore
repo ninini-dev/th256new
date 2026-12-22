@@ -1,0 +1,30 @@
+# Directorios de compilación
+cmake-build-*/
+build/
+out/
+
+# CLion
+.idea/
+
+# Archivos compilados
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.lib
+*.ilk
+*.ini
+*.log
+*.ninja
+
+
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Visual Studio
+.vs/
