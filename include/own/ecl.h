@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <cstdint>
+#include <variant>
 #include <glm/vec2.hpp>
 #include <own/enemy.h>
 
@@ -15,6 +16,7 @@ struct ECL {
     std::vector<glm::vec2> spawn;
     std::vector<MovePath> paths;
 };
+
 #include <vector>
 extern std::vector<ECL> ecl_commands;
 void ECLLoad();

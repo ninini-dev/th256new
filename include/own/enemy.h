@@ -3,6 +3,7 @@
 #define MAX_COL_PER_CELL 32
 #include <vector>
 #include <random>
+#include "mvPath.h"
 
 struct EnemyData {
 	size_t hp;
@@ -10,9 +11,6 @@ struct EnemyData {
 	size_t drop;
 };
 
-struct MovePath{
-	float x[3], y[3], t;
-};
 
 namespace Enemy {
 	extern int col_map[ENM_COL_TILES * ENM_COL_TILES][MAX_COL_PER_CELL];
