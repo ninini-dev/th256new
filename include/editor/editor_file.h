@@ -65,19 +65,40 @@ bool saveECL(const std::string& path) {
             writeValue(f, p.x);
             writeValue(f, p.y);
         }
-        // Paths vector
+        // Paths vector// Paths vector
         uint32_t pathCount = static_cast<uint32_t>(e.paths.size());
-        if (e.paths.size() > UINT32_MAX) return false;
+
+        if (e.paths.size() > UINT32_MAX)
+            return false;
 
         writeValue(f, pathCount);
 
-        for (const BezPath& path : e.paths) {
-            for (int i = 0; i < 3; i++) {
-                writeValue(f, path.x[i]);
-                writeValue(f, path.y[i]);
-            }
+        for (const MovePath& move : e.paths) {
 
-            writeValue(f, path.t);
+            if (const BezPath* path = std::get_if<BezPath>(&move)) {
+
+                uint8_t type = 0;
+                writeValue(f, type);
+
+                for (int i = 0; i < 3; i++) {
+                    writeValue(f, path->x[i]);
+                    writeValue(f, path->y[i]);
+                }
+
+                writeValue(f, path->t);
+            }
+            else if (const CircPath* path = std::get_if<CircPath>(&move)) {
+
+                uint8_t type = 1;
+                writeValue(f, type);
+
+                writeValue(f, path->r);
+                writeValue(f, path->g);
+                writeValue(f, path->v);
+                writeValue(f, path->c_x);
+                writeValue(f, path->c_y);
+                writeValue(f, path->off_p_ins);
+            }
         }
     }
 
@@ -155,19 +176,49 @@ bool loadECL(const std::string& path) {
         if (!readValue(f, pathCount) || pathCount > 100000)
             return false;
 
-        e.paths.resize(pathCount);
+        e.paths.clear();
+        e.paths.reserve(pathCount);
 
-        for (BezPath& path : e.paths) {
-            for (int i = 0; i < 3; i++) {
-                if (!readValue(f, path.x[i]) ||
-                    !readValue(f, path.y[i]))
-                    return false;
-            }
+        for (uint32_t j = 0; j < pathCount; j++) {
 
-            if (!readValue(f, path.t))
+            uint8_t type;
+
+            if (!readValue(f, type))
                 return false;
-        }
 
+            if (type == 0) {
+
+                BezPath path{};
+
+                for (int i = 0; i < 3; i++) {
+                    if (!readValue(f, path.x[i]) ||
+                        !readValue(f, path.y[i]))
+                        return false;
+                }
+
+                if (!readValue(f, path.t))
+                    return false;
+
+                e.paths.emplace_back(path);
+            }
+            else if (type == 1) {
+
+                CircPath path{};
+
+                if (!readValue(f, path.r) ||
+                    !readValue(f, path.g) ||
+                    !readValue(f, path.v) ||
+                    !readValue(f, path.c_x) ||
+                    !readValue(f, path.c_y) ||
+                    !readValue(f, path.off_p_ins))
+                    return false;
+
+                e.paths.emplace_back(path);
+            }
+            else {
+                return false;
+            }
+        }
         temp.push_back(std::move(e));
     }
 

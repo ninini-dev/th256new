@@ -24,7 +24,7 @@ void toGameCoord(float& x, float& y, ImVec2 v,
 }
 
 #include <iostream>
-void BezierGUI(std::vector<BezPath>& mv_paths) {
+void BezierGUI(std::vector<MovePath>& mv_paths) {
 
     if (!Editor::showBezier)
         return;
