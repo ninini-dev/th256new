@@ -5,7 +5,6 @@
 using namespace Enemy;
 
 int mv_path_init=0,mv_path_cur=0;
-int mv_path_anim = mv_path_init;
 ImVec2 stPos = { 0,0 }, prevStPos = {0,0};
 
 // Juego -> pantalla
@@ -29,11 +28,30 @@ void BezierGUI(std::vector<MovePath>& mv_paths) {
     if (!Editor::showBezier)
         return;
 
-    if (ImGui::IsKeyPressed(ImGuiKey_KeypadAdd))mv_paths.push_back({0,0,0,0,0,0,1});
-    if (ImGui::IsKeyPressed(ImGuiKey_KeypadSubtract)&&mv_paths.size()>0)mv_paths.pop_back();
+    bool remem=false;
+    if (ImGui::IsKeyPressed(ImGuiKey_KeypadAdd))
+    {
+        mv_paths.push_back({0,0,0,0,0,0,1});
+        remem=true;
+    }
 
     if (mv_paths.empty())
         return;
+
+    if (ImGui::IsKeyPressed(ImGuiKey_KeypadSubtract)&&mv_paths.size()>0)
+    {
+        mv_path_cur= std::clamp(mv_path_cur,0,(int)mv_paths.size()-1);
+        mv_paths.pop_back();
+        remem=true;
+    }
+    if (remem){
+        Enemy::clear();
+        Bullet::clear();
+        Laser::clear();
+        ECLLoad();
+        return;
+    }
+
 
     ImGuiViewport* viewport = ImGui::GetMainViewport();
 
@@ -205,19 +223,8 @@ void BezierGUI(std::vector<MovePath>& mv_paths) {
         );
     }
 
-    static float editor_time = 0;
-    editor_time += 1.0 / 60.0/mv_paths[mv_path_anim].t;
-
-    if (editor_time > 1) {
-        editor_time -= 1;
-        mv_path_anim++;
-        if (mv_path_anim == mv_path_init + mv_paths.size())
-            mv_path_anim = mv_path_init;
-    }
-
-
     prevStPos = stPos;
-    for (size_t i = mv_path_init; i < mv_path_anim; i++)
+    for (size_t i = mv_path_init; i < mv_paths.size(); i++)
     {
         prevStPos = ImVec2(
             prevStPos.x + mv_paths[i].x[2],

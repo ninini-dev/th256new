@@ -90,6 +90,10 @@ void ECLGUI() {
 
             ecl_commands.erase(ecl_commands.begin() + ecl_selected);
             ecl_selected = -1;
+            Enemy::clear();
+            Bullet::clear();
+            Laser::clear();
+            ECLLoad();
             }
 
         ImGui::Separator();
