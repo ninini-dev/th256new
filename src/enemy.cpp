@@ -11,8 +11,8 @@
 
 #include "boss.h"
 #include "vec2.hpp"
-
 #include <iostream>
+#include <ecl.h>
 namespace Enemy {
 	float x[MAX_ENM] = {};
 	float y[MAX_ENM] = {};
@@ -279,6 +279,56 @@ void vsAnim() {
 	}
 }
 #include <own/nmath.h>
+
+int enmMvBez(size_t i, BezPath* bez) {
+
+	mv_t[i] += time_step / bez->t;
+	if (mv_t[i]>=1) {
+		mv_left[i]--;
+		//movement
+		if (mv_left[i] == 0) {
+			del_enm(i);
+			mv_t[i]=0;
+			return 1;
+		}
+
+		p0x[i] += bez->x[2];
+		p0y[i] += bez->y[2];
+		mv[i]++;
+		mv_t[i] -= 1;
+	}
+	old_x[i]=x[i];
+	old_y[i]=y[i];
+	x[i] = p0x[i] + calc_bez(mv_t[i], bez->x);
+	y[i] = p0y[i] + calc_bez(mv_t[i], bez->y);
+
+	return 0;
+}
+int enmMvCirc(size_t i,CircPath* circ) {
+	int result=0;
+
+	mv_t[i] += time_step;
+
+	float angle = circ->v * mv_t[i]+.5f*i;
+	float radius = 1.0f - circ->g * mv_t[i];
+
+	if (radius < 0.0f) {
+		radius = 0.0f;
+		mv_t[i] = 0;
+		result=1;
+		del_enm(i);
+		return 1;
+	}
+
+	old_x[i] = x[i];
+	old_y[i] = y[i];
+
+	x[i] = circ->c_x + cosf(angle) * radius;
+	y[i] = circ->c_y + sinf(angle) * radius;
+
+	return result;
+}
+
 void enemyLoop() {
 	yy_count=0;
 
@@ -289,30 +339,24 @@ void enemyLoop() {
 			continue;
 		}
 		//movement
+		//
+		std::visit([&](auto& path) {
+	using T = std::decay_t<decltype(path)>;
+
+	if constexpr (std::is_same_v<T, BezPath>)
+		enmMvBez(i, &path);
+
+	else if constexpr (std::is_same_v<T, CircPath>)
+		enmMvCirc(i, &path);
+
+}, *mv[i]);
+		//if (enmMvBez(i))continue;
+		//if (enmMvCirc(i))continue;
 
 		if (mv_left[i] == 0) {
 			del_enm(i);
 			continue;
 		}
-
-		mv_t[i] += time_step / mv[i]->t;
-		if (mv_t[i]>=1) {
-			mv_left[i]--;
-			//movement
-			if (mv_left[i] == 0) {
-				del_enm(i);
-				continue;
-			}
-
-			p0x[i] += mv[i]->x[2];
-			p0y[i] += mv[i]->y[2];
-			mv[i]++;
-			mv_t[i] -= 1;
-		}
-		old_x[i]=x[i];
-		old_y[i]=y[i];
-		x[i] = p0x[i] + calc_bez(mv_t[i], mv[i]->x);
-		y[i] = p0y[i] + calc_bez(mv_t[i], mv[i]->y);
 
 		const int MAX_FRAME=16;
 		if((sprite[i] & 0xFFFF)<13) {

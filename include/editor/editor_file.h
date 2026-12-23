@@ -71,7 +71,7 @@ bool saveECL(const std::string& path) {
 
         writeValue(f, pathCount);
 
-        for (const MovePath& path : e.paths) {
+        for (const BezPath& path : e.paths) {
             for (int i = 0; i < 3; i++) {
                 writeValue(f, path.x[i]);
                 writeValue(f, path.y[i]);
@@ -157,7 +157,7 @@ bool loadECL(const std::string& path) {
 
         e.paths.resize(pathCount);
 
-        for (MovePath& path : e.paths) {
+        for (BezPath& path : e.paths) {
             for (int i = 0; i < 3; i++) {
                 if (!readValue(f, path.x[i]) ||
                     !readValue(f, path.y[i]))
