@@ -11,6 +11,25 @@
 #include <cstdio>
 #include <string>
 using namespace Editor;
+
+void WIPGUI(std::vector<MovePath>& mv_paths)
+{
+
+    if (ImGui::IsKeyPressed(ImGuiKey_KeypadAdd))
+    {
+        clearAllEntities();
+        if (!ImGui::IsKeyDown(ImGuiKey_LeftCtrl))
+        {
+            BezPath b={0,0,0,0,0,0,1};
+            mv_paths.push_back(b);
+        }else{
+            CircPath b={1,1,1,0,0,0};
+            mv_paths.push_back(b);
+        }
+    }
+    if (ImGui::IsKeyPressed(ImGuiKey_KeypadSubtract)&&mv_paths.size()>0)mv_paths.pop_back();
+}
+
 void ECLGUI() {
     if (!Editor::showEnemy)
         return;
@@ -57,6 +76,7 @@ void ECLGUI() {
 
         ECL& cmd = ecl_commands[ecl_selected];
 
+        WIPGUI(cmd.paths);
         BezierGUI(cmd.paths);
 
         ImGui::Text("Command %d", ecl_selected);
@@ -90,20 +110,12 @@ void ECLGUI() {
 
             ecl_commands.erase(ecl_commands.begin() + ecl_selected);
             ecl_selected = -1;
-            Enemy::clear();
-            Bullet::clear();
-            Laser::clear();
+            clearAllEntities();
             ECLLoad();
             }
 
         ImGui::Separator();
 
-/*        // Enemy
-        int enemy = cmd.enemy;
-
-        if (ImGui::InputInt("Enemy", &enemy))
-            cmd.enemy = (uint16_t)std::clamp(enemy, 0, 65535);
-*/
         // Amount
         int amount = cmd.amount;
 

@@ -13,7 +13,8 @@
 #include "vec2.hpp"
 #include <iostream>
 #include <ecl.h>
-namespace Enemy {
+namespace Enemy
+{
 	float x[MAX_ENM] = {};
 	float y[MAX_ENM] = {};
 	float old_x[MAX_ENM] = {};
@@ -41,6 +42,7 @@ namespace Enemy {
 	int vs_sprite[MAX_ENM*5] = {};
 	float vs_scale[MAX_ENM*5] = {};
 	size_t vs_count=0;
+	int ecl_i[MAX_ENM]={};
 
 	static const GLfloat u_sprite[128]{
 		0,	0.9375,0.09375,0.0625,	//BLUE MAID
@@ -176,13 +178,14 @@ namespace Enemy {
 }
 using namespace Enemy;
 
-void new_enemy(float px,float py, EnemyData data, std::vector<MovePath>& mv_input) {
+void new_enemy(float px,float py, EnemyData data, std::vector<MovePath>& mv_input, int i) {
 	x[count] = px;
 	y[count] = py;
 	old_x[count]=px;
 	old_y[count]=py;
 	p0x[count] = x[count];
 	p0y[count] = y[count];
+	ecl_i[count]=i;
 	mv[count] = mv_input.data();
 	mv_left[count] = mv_input.size();
 	mv_t[count] = 0;
@@ -206,6 +209,7 @@ void del_enm(uint16_t i) {
 	old_y[i]=y[i];
 	p0x[i] = p0x[count];
 	p0y[i] = p0y[count];
+	ecl_i[i]=ecl_i[count];
 	mv[i] = mv[count];
 	mv_left[i] = mv_left[count];
 	mv_t[i] = mv_t[count];
@@ -309,8 +313,8 @@ int enmMvCirc(size_t i,CircPath* circ) {
 
 	mv_t[i] += time_step;
 
-	float angle = circ->v * mv_t[i]+.5f*i;
-	float radius = 1.0f - circ->g * mv_t[i];
+	float angle = circ->v * mv_t[i]+(float)ecl_i[i]*circ->off_p_ins;
+	float radius = circ->r - circ->g * mv_t[i];
 
 	if (radius < 0.0f) {
 		radius = 0.0f;
@@ -338,18 +342,22 @@ void enemyLoop() {
 			kill_enm(i);
 			continue;
 		}
-		//movement
-		//
-		std::visit([&](auto& path) {
-	using T = std::decay_t<decltype(path)>;
+		if (mv[i] != nullptr)
+		{
+			bool skip = std::visit([&](auto& path) {
+				using T = std::decay_t<decltype(path)>;
 
-	if constexpr (std::is_same_v<T, BezPath>)
-		enmMvBez(i, &path);
+				if constexpr (std::is_same_v<T, BezPath>)
+					return enmMvBez(i, &path);
 
-	else if constexpr (std::is_same_v<T, CircPath>)
-		enmMvCirc(i, &path);
+				else if constexpr (std::is_same_v<T, CircPath>)
+					return enmMvCirc(i, &path);
 
-}, *mv[i]);
+			}, *mv[i]);
+
+			if (skip)
+				continue;
+		}
 		//if (enmMvBez(i))continue;
 		//if (enmMvCirc(i))continue;
 
@@ -467,4 +475,11 @@ void enemyLoop() {
 }
 void Enemy::clear() {
 	count = 0;
+}
+
+void clearAllEntities()
+{
+	Enemy::clear();
+	Bullet::clear();
+	Laser::clear();
 }

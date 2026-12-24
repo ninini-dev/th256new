@@ -4,7 +4,7 @@
 #include <variant>
 #include <glm/vec2.hpp>
 #include <own/enemy.h>
-
+void clearAllEntities();
 struct ECL {
     EnemyData enemy = {};       // Índice de enemy_registry
     uint16_t amount = 1;      // Cantidad de enemigos
