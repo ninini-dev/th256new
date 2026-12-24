@@ -10,6 +10,8 @@
 #include <algorithm>
 #include <cstdio>
 #include <string>
+
+#include "glindex.h"
 using namespace Editor;
 
 void WIPGUI(std::vector<MovePath>& mv_paths)
@@ -23,7 +25,7 @@ void WIPGUI(std::vector<MovePath>& mv_paths)
             BezPath b={0,0,0,0,0,0,1};
             mv_paths.push_back(b);
         }else{
-            CircPath b={1,1,1,0,0,0};
+            CircPath b={1,1,1,0,0,1.0/20.0};
             mv_paths.push_back(b);
         }
     }
@@ -91,13 +93,6 @@ void ECLGUI() {
 
         ImGui::Separator();
 
-        if (ImGui::Button("Spawn Enemy")) {
-            new_enemy(0, 0, data,cmd.paths);
-        }
-
-        if (ImGui::IsKeyPressed(ImGuiKey_E)) {
-            new_enemy(0, 0, data,cmd.paths);
-        }
         if (ImGui::IsKeyPressed(ImGuiKey_R)) {
             ECLLoad();
         }

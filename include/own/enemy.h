@@ -22,5 +22,5 @@ namespace Enemy {
 
 	void clear();
 } 
-void new_enemy(float px, float py, EnemyData data,std::vector<MovePath>& mv_input);
+void new_enemy(float px, float py, EnemyData data,std::vector<MovePath>& mv_input,int i);
 void enemyLoop();

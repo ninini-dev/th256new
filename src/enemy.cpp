@@ -313,7 +313,7 @@ int enmMvCirc(size_t i,CircPath* circ) {
 
 	mv_t[i] += time_step;
 
-	float angle = circ->v * mv_t[i]+(float)ecl_i[i]*circ->off_p_ins;
+	float angle = circ->v * mv_t[i]+(float)ecl_i[i]*circ->off_p_ins*2*N_PI;
 	float radius = circ->r - circ->g * mv_t[i];
 
 	if (radius < 0.0f) {

@@ -45,7 +45,7 @@ void ECLLoop() {
                 else
                     pos=e.cmd->spawn[getRandomSize(e.cmd->spawn.size())];
 
-                new_enemy(pos.x,pos.y,e.cmd->enemy,e.cmd->paths);
+                new_enemy(pos.x,pos.y,e.cmd->enemy,e.cmd->paths,e.count);
             }
             e.t=0;
             e.count++;
@@ -54,6 +54,8 @@ void ECLLoop() {
                 ecl_query.pop_back();
                 continue;
             }
+            if (e.cmd->delay == 0)
+                continue;
             //remove e
         }else
             e.t++;
