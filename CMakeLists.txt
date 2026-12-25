@@ -40,7 +40,8 @@ add_executable(th256 ${SOURCES}
         src/boss.cpp
         include/own/boss.h
         include/editor/editor_file_sh.h
-        include/own/mvPath.h)
+        include/own/mvPath.h
+        include/editor/editor_mv.h)
 
 # Directorios de headers
 target_include_directories(th256 PRIVATE

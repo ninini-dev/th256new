@@ -1,5 +1,6 @@
 #include <algorithm>
-#include <editor/editor.h>
+#include <editor_mv.h>
+
 
 #include "enemy.h"
 using namespace Enemy;
@@ -27,10 +28,12 @@ void toGameCoord(float& x, float& y, ImVec2 v,
 #include <iostream>
 
 void BezierGUI(std::vector<MovePath>& mv_paths) {
-    if (!Editor::showBezier)
-        return;
 
     if (mv_paths.empty())
+        return;
+    Editor::MovePathGUI(mv_paths[mv_path_cur]);
+
+    if (!Editor::showBezier)
         return;
 
     ImGuiViewport* viewport = ImGui::GetMainViewport();

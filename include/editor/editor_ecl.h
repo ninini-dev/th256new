@@ -31,6 +31,123 @@ void WIPGUI(std::vector<MovePath>& mv_paths)
     }
     if (ImGui::IsKeyPressed(ImGuiKey_KeypadSubtract)&&mv_paths.size()>0)mv_paths.pop_back();
 }
+void ENMGUI( ECL& cmd ){
+
+    ImGui::Text("Command %d", ecl_selected);
+    ImGui::Separator();
+
+
+    EnemyData& data = ecl_commands[Editor::ecl_selected].enemy;
+
+    ImGui::InputScalar("HP", ImGuiDataType_U64, &data.hp);
+    ImGui::InputScalar("Sprite", ImGuiDataType_U64, &data.sprite);
+    ImGui::InputScalar("Drop", ImGuiDataType_U64, &data.drop);
+
+    ImGui::Separator();
+
+    // Amount
+    int amount = cmd.amount;
+
+    if (ImGui::InputInt("Amount", &amount))
+        cmd.amount = (uint16_t)std::clamp(amount, 1, 65535);
+
+    // Delay
+    int delay = (int)cmd.delay;
+
+    if (ImGui::InputInt("Delay", &delay))
+        cmd.delay = (uint32_t)std::max(delay, 0);
+
+    // Shooter
+    int shooter = cmd.shooter;
+
+    if (ImGui::InputInt("Shooter", &shooter))
+        cmd.shooter = (uint16_t)std::clamp(shooter, 0, 65535);
+
+    int time = cmd.time;
+
+    if (ImGui::InputInt("Time", &time))
+        cmd.time = (uint16_t)std::clamp(time, 0, 65535);
+
+    ImGui::Separator();
+
+    // Spawn mode
+    ImGui::Checkbox("Random spawn", &cmd.spawnMode);
+
+    ImGui::Separator();
+
+    ImGui::Text("Spawn positions: %zu", cmd.spawn.size());
+
+    for (int i = 0; i < (int)cmd.spawn.size(); ++i) {
+
+        ImGui::PushID(i);
+
+        ImGui::Text("Position %d", i);
+
+        ImGui::InputFloat2(
+            "XY",
+            &cmd.spawn[i].x,
+            "%.3f"
+        );
+
+        ImGui::SameLine();
+
+        if (ImGui::Button("X")) {
+            cmd.spawn.erase(cmd.spawn.begin() + i);
+            ImGui::PopID();
+            break;
+        }
+
+        ImGui::PopID();
+    }
+
+    if (ImGui::Button("+ Spawn position"))
+        cmd.spawn.emplace_back(0.0f, 0.9f);
+    else
+        ImGui::TextDisabled("Select a command.");
+}
+void ECLPropGUI()
+{
+    // Editor del comando
+    ImGui::BeginChild("ECL_Properties", ImVec2(0, 0), true);
+
+
+
+    if (ecl_selected >= 0 &&
+        ecl_selected < (int)ecl_commands.size()) {
+
+        static int selPathWin=0;
+
+        ImGui::Columns(2, nullptr, false);
+        if (ImGui::Button("Enemy", ImVec2(-1, 0))) selPathWin = 0;
+        ImGui::NextColumn();
+        if (ImGui::Button("Path", ImVec2(-1, 0))) selPathWin = 1;
+        ImGui::Columns(1);
+
+        ECL& cmd = ecl_commands[ecl_selected];
+
+        WIPGUI(cmd.paths);
+
+        if (selPathWin)
+            BezierGUI(cmd.paths);
+        else
+            ENMGUI(cmd);
+
+        if (ImGui::IsKeyPressed(ImGuiKey_R)) {
+            ECLLoad();
+        }
+
+        if (ImGui::Button("Delete") &&
+            ecl_selected >= 0 &&
+            ecl_selected < (int)ecl_commands.size()) {
+
+            ecl_commands.erase(ecl_commands.begin() + ecl_selected);
+            ecl_selected = -1;
+            clearAllEntities();
+            ECLLoad();
+            }
+        }
+    ImGui::EndChild();
+}
 
 void ECLGUI() {
     if (!Editor::showEnemy)
@@ -55,6 +172,7 @@ void ECLGUI() {
     if (ImGui::Button("Load ECL"))
         loadECL("res/ecl/stage1.ecl");
     // Lista de comandos
+
     ImGui::BeginChild("ECL_List", ImVec2(150, 0), true);
 
     for (int i = 0; i < (int)ecl_commands.size(); ++i) {
@@ -70,110 +188,7 @@ void ECLGUI() {
 
     ImGui::SameLine();
 
-    // Editor del comando
-    ImGui::BeginChild("ECL_Properties", ImVec2(0, 0), true);
+    ECLPropGUI();
 
-    if (ecl_selected >= 0 &&
-        ecl_selected < (int)ecl_commands.size()) {
-
-        ECL& cmd = ecl_commands[ecl_selected];
-
-        WIPGUI(cmd.paths);
-        BezierGUI(cmd.paths);
-
-        ImGui::Text("Command %d", ecl_selected);
-        ImGui::Separator();
-
-
-        EnemyData& data = ecl_commands[Editor::ecl_selected].enemy;
-
-        ImGui::InputScalar("HP", ImGuiDataType_U64, &data.hp);
-        ImGui::InputScalar("Sprite", ImGuiDataType_U64, &data.sprite);
-        ImGui::InputScalar("Drop", ImGuiDataType_U64, &data.drop);
-
-        ImGui::Separator();
-
-        if (ImGui::IsKeyPressed(ImGuiKey_R)) {
-            ECLLoad();
-        }
-
-        ImGui::SameLine();
-
-        if (ImGui::Button("Delete") &&
-            ecl_selected >= 0 &&
-            ecl_selected < (int)ecl_commands.size()) {
-
-            ecl_commands.erase(ecl_commands.begin() + ecl_selected);
-            ecl_selected = -1;
-            clearAllEntities();
-            ECLLoad();
-            }
-
-        ImGui::Separator();
-
-        // Amount
-        int amount = cmd.amount;
-
-        if (ImGui::InputInt("Amount", &amount))
-            cmd.amount = (uint16_t)std::clamp(amount, 1, 65535);
-
-        // Delay
-        int delay = (int)cmd.delay;
-
-        if (ImGui::InputInt("Delay", &delay))
-            cmd.delay = (uint32_t)std::max(delay, 0);
-
-        // Shooter
-        int shooter = cmd.shooter;
-
-        if (ImGui::InputInt("Shooter", &shooter))
-            cmd.shooter = (uint16_t)std::clamp(shooter, 0, 65535);
-
-        int time = cmd.time;
-
-        if (ImGui::InputInt("Time", &time))
-            cmd.time = (uint16_t)std::clamp(time, 0, 65535);
-
-        ImGui::Separator();
-
-        // Spawn mode
-        ImGui::Checkbox("Random spawn", &cmd.spawnMode);
-
-        ImGui::Separator();
-
-        ImGui::Text("Spawn positions: %zu", cmd.spawn.size());
-
-        for (int i = 0; i < (int)cmd.spawn.size(); ++i) {
-
-            ImGui::PushID(i);
-
-            ImGui::Text("Position %d", i);
-
-            ImGui::InputFloat2(
-                "XY",
-                &cmd.spawn[i].x,
-                "%.3f"
-            );
-
-            ImGui::SameLine();
-
-            if (ImGui::Button("X")) {
-                cmd.spawn.erase(cmd.spawn.begin() + i);
-                ImGui::PopID();
-                break;
-            }
-
-            ImGui::PopID();
-        }
-
-        if (ImGui::Button("+ Spawn position"))
-            cmd.spawn.emplace_back(0.0f, 0.9f);
-
-    }
-    else {
-        ImGui::TextDisabled("Select a command.");
-    }
-
-    ImGui::EndChild();
     ImGui::End();
 }
